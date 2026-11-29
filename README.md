@@ -319,7 +319,7 @@ Detailed explanation of layout parameters:
 ### `menu`
 
 At the first level of the `menu` configuration data, there can be only one node:
-```
+```json
 [
   {
     "path": "/",
@@ -342,7 +342,7 @@ At the first level of the `menu` configuration data, there can be only one node:
 
 Cannot be:
 
-```
+```json
 [
   {
     "path": "/",
