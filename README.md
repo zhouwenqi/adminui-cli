@@ -318,6 +318,49 @@ Detailed explanation of layout parameters:
 
 ### `menu`
 
+At the first level of the `menu` configuration data, there can be only one node:
+```
+[
+  {
+    "path": "/",
+    "label": {
+      "en-US": "Dashboard",
+      "zh-CN": "仪表盘"
+    },
+    "children": [
+     {
+        "path":"welcome",
+        "label": {
+          "en-US": "Welcome",
+          "zh-CN": "欢迎页"
+        }
+      }
+    ]
+  }
+]
+```
+
+Cannot be:
+
+```
+[
+  {
+    "path": "/",
+    "label": {
+      "en-US": "Dashboard",
+      "zh-CN": "仪表盘"
+    }
+  },
+  {
+    "path":"/welcome",
+    "label": {
+      "en-US": "Welcome",
+      "zh-CN": "欢迎页"
+    }
+  }
+]
+```
+
 The menu follows a recursive tree structure. Each node supports the following fields:
 
 |Field|Type|Description|

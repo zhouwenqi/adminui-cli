@@ -322,6 +322,49 @@ Schema 当前允许的语言代码：
 
 ### `menu`
 
+`menu` 项的配置数据深度第1级只能有一个节点:
+```
+[
+  {
+    "path": "/",
+    "label": {
+      "en-US": "Dashboard",
+      "zh-CN": "仪表盘"
+    },
+    "children": [
+     {
+        "path":"welcome",
+        "label": {
+          "en-US": "Welcome",
+          "zh-CN": "欢迎页"
+        }
+      }
+    ]
+  }
+]
+```
+
+不能是：
+
+```
+[
+  {
+    "path": "/",
+    "label": {
+      "en-US": "Dashboard",
+      "zh-CN": "仪表盘"
+    }
+  },
+  {
+    "path":"/welcome",
+    "label": {
+      "en-US": "Welcome",
+      "zh-CN": "欢迎页"
+    }
+  }
+]
+```
+
 菜单是递归树结构。每个节点支持以下字段：
 
 |字段|类型|说明|
