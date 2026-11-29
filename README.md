@@ -305,6 +305,17 @@ Supported language codes:
 |`largeBrand`|`boolean`|—|Whether to enlarge the brand logo.|
 |`asideMenuInline`|`boolean`|—|Whether side submenus should expand in an inline fashion.|
 
+Detailed explanation of layout parameters:
+- `layoutType` set to `leftMenu`: The main menu is positioned on the left.
+- `layoutType` set to `headMenu`: The main menu is positioned at the top.
+- `splitMenu` set to `true`: The menu is split between the top and the left side, with top-level menu items displayed in the location specified by `layoutType`.
+- `skinName` set to `parkWavesLight`: A light theme featuring a purple color palette and a background with ribbon-like waves.
+- `skinName` set to `parkWavesDark`: A dark theme featuring a purple color palette and a background with ribbon-like waves.
+- `skinName` set to `parkWavesNone`: A dark theme with a black color palette, styled after the sidebar layout found in shadcn/ui.
+- `skinName` set to `parkWavesSider`: A dark theme featuring a purple color palette and a background with ribbon-like waves, styled after the sidebar layout found in shadcn/ui.
+- `skinName` set to `blueSkyDark`: A dark theme featuring a blue color palette and a background with sky and clouds.
+- `skinName` set to `blueSkyLight`: A light theme featuring a blue color palette and a background with sky and clouds.
+
 ### `menu`
 
 The menu follows a recursive tree structure. Each node supports the following fields:

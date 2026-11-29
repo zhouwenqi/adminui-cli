@@ -304,10 +304,21 @@ Schema 当前允许的语言代码：
 |`theme`|`string`|`light`、`dark`、`system`|颜色主题模式。|
 |`primaryColor`|`string`|`#RGB`、`#RRGGBB` 或 `#RRGGBBAA`|品牌主色。|
 |`layoutType`|`string`|`leftMenu`、`headMenu`|主菜单显示在左侧或顶部。|
-|`skinName`|`string`|`parkWavesLight`、`parkWavesDark`、`parkWavesNone`、`parkWavesSider`|`antd-layout` 内置 Skin。|
+|`skinName`|`string`|`parkWavesLight`、`parkWavesDark`、`parkWavesNone`、`parkWavesSider`、`blueSkyDark`、`blueSkyLight`|`antd-layout` 内置 Skin。|
 |`splitMenu`|`boolean`|—|是否拆分顶部菜单和侧边菜单。|
 |`largeBrand`|`boolean`|—|是否放大品牌标识。|
 |`asideMenuInline`|`boolean`|—|侧边子菜单是否以内联方式展开。|
+
+布局参数细致说明：
+- 布局类型 `layoutType` 为 `leftMenu` - 主菜单在左侧；
+- 布局类型 `layoutType` 为 `headMenu` - 主菜单在顶部；
+- 分隔菜单 `splitMenu` 为 `true` - 菜单会进行分隔显示在顶部和左侧都，1级菜单显示在 `layoutType` 指定的位置;
+- 主题皮肤 `skinName` 是 `parkWavesLight` 特点 - 明亮主题，整体色彩是紫色、彩带波纹背景；
+- 主题皮肤 `skinName` 是 `parkWavesDark` 特点 - 暗色主题，整体色彩是紫色、彩带波纹背景；
+- 主题皮肤 `skinName` 是 `parkWavesNone` 特点 - 暗色主题，整体色彩是黑色，仿shadcnui的sidebar布局；
+- 主题皮肤 `skinName` 是 `parkWavesSider` 特点 - 暗色主题，整体色彩是紫色、彩带波纹背景，仿shadcnui的sidebar布局；
+- 主题皮肤 `skinName` 是 `blueSkyDark` 特点 - 暗色主题，整体色彩是蓝色、天空云层背景；
+- 主题皮肤 `skinName` 中 `blueSkyLight` 特点 - 明亮主题，整体色彩是蓝色、天空云层背景；
 
 ### `menu`
 
