@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"Light",
+  "setting.theme.dark":"Dark",
+  "setting.theme.system": "System",
+  "profile.popover.profile":"Profile",
+  "profile.popover.notice":"Notice",
+  "profile.popover.account":"Account",
+  "profile.popover.cacheclean":"Cache clean",
+  "profile.popover.upgrade":"Upgrade pro",
+  "profile.popover.logout":"Logout",
+  "profile.logout.confirm.title":"Sign out",
+  "profile.logout.confirm.description":"Are you sure you want to log out of the system?",
+  "brand.popover.title":"Teams",
+  "brand.popover.create":"Create team",
+}

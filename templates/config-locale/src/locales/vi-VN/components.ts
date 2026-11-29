@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light": "Sáng",
+  "setting.theme.dark": "Tối",
+  "setting.theme.system": "Hệ thống",
+  "profile.popover.profile": "Hồ sơ cá nhân",
+  "profile.popover.notice": "Nhắc nhở",
+  "profile.popover.account": "Tài khoản",
+  "profile.popover.cacheclean": "Xóa bộ nhớ cache",
+  "profile.popover.upgrade": "Nâng cấp",
+  "profile.popover.logout": "Đăng xuất",
+  "profile.logout.confirm.title": "Đăng xuất",
+  "profile.logout.confirm.description": "Xác nhận đăng xuất?",
+  "brand.popover.title": "Nhóm dự án",
+  "brand.popover.create": "Tạo nhóm",
+}

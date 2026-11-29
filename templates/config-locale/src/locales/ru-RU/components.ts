@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"Яркий",
+  "setting.theme.dark":"Темный",
+  "setting.theme.system":"Система",
+  "profile.popover.profile":"Личный профиль",
+  "profile.popover.notice":"Напоминание",
+  "profile.popover.account":"Учетная запись",
+  "profile.popover.cacheclean":"Очистить кэш",
+  "profile.popover.upgrade":"Обновить",
+  "profile.popover.logout":"Выход",
+  "profile.logout.confirm.title":"Выход",
+  "profile.logout.confirm.description":"Подтвердить выход?",
+  "brand.popover.title":"Команда проекта",
+  "brand.popover.create":"Создать команду",
+}

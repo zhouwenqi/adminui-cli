@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"روشن",
+  "setting.theme.dark":"تاریک",
+  "setting.theme.system": "سیستم",
+  "profile.popover.profile":"پروفایل شخصی",
+  "profile.popover.notice":"یادآوری",
+  "profile.popover.account":"حساب",
+  "profile.popover.cacheclean":"پاک کردن حافظه پنهان",
+  "profile.popover.upgrade":"ارتقاء",
+  "profile.popover.logout":"خروج",
+  "profile.logout.confirm.title":"خروج",
+  "profile.logout.confirm.description":"خروج را تأیید کنید؟",
+  "brand.popover.title":"تیم پروژه",
+  "brand.popover.create":"ایجاد تیم",
+}

@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"Hell",
+  "setting.theme.dark":"Dunkel",
+  "setting.theme.system": "System",
+  "profile.popover.profile":"Persönliches Profil",
+  "profile.popover.notice":"Erinnerung",
+  "profile.popover.account":"Konto",
+  "profile.popover.cacheclean":"Cache leeren",
+  "profile.popover.upgrade":"Upgrade",
+  "profile.popover.logout":"Abmelden",
+  "profile.logout.confirm.title":"Abmelden",
+  "profile.logout.confirm.description":"Abmeldung bestätigen?",
+  "brand.popover.title":"Projektteam",
+  "brand.popover.create":"Team erstellen",
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
+  "configVersion": 2,
+  "project": {
+    "name": "my-app",
+    "directory": "./my-app"
+  },
+  "toolchain": {
+    "packageManager": "pnpm",
+    "iconLibrary": "@ant-design/icons"
+  },
+  "layout": {
+    "theme": "light",
+    "layoutType": "leftMenu",
+    "splitMenu": false
+  },
+  "menu": [
+    {
+      "path": "/",
+      "icon": "HomeOutlined",
+      "label": "Dashboard",
+      "children": [
+        {
+          "path": "welcome",
+          "icon": "SmileOutlined",
+          "label": "Welcome"
+        },
+        {
+          "path":"transaction",
+          "icon":"BlockOutlined",
+          "label":"Transaction",
+          "children": [
+            {
+              "path":"order",
+              "icon":"CarryOutOutlined",
+              "label":"Order"
+            },
+            {
+              "path":"product",
+              "icon":"ProductOutlined",
+              "label":"Product"
+            }
+          ]
+        },
+        {
+          "path": "system",
+          "icon": "DesktopOutlined",
+          "label": "System",
+          "children": [
+            {
+              "path": "setting",
+              "icon": "SettingOutlined",
+              "label": "Setting"
+            },
+            {
+              "path": "logs",
+              "icon": "CodeOutlined",
+              "label": "Logs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

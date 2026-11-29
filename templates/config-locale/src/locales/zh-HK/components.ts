@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"明亮",
+   "setting.theme.dark":"黑暗",
+   "setting.theme.system": "系統",
+   "profile.popover.profile":"個人資料",
+   "profile.popover.notice":"待辦提醒",
+   "profile.popover.account":"帳號",
+   "profile.popover.cacheclean":"清理快取",
+   "profile.popover.upgrade":"升級",
+   "profile.popover.logout":"退出",
+   "profile.logout.confirm.title":"登出登入",
+   "profile.logout.confirm.description":"確認退出系統嗎？",
+   "brand.popover.title":"專案團隊",
+   "brand.popover.create":"建立團隊",
+}

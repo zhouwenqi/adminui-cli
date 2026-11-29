@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"ライト",
+  "setting.theme.dark":"ダーク",
+  "setting.theme.system": "システム",
+  "profile.popover.profile":"プロフィール",
+  "profile.popover.notice":"通知",
+  "profile.popover.account":"アカウント",
+  "profile.popover.cacheclean":"キャッシュの削除",
+  "profile.popover.upgrade":"アップグレード",
+  "profile.popover.logout":"ログアウト",
+  "profile.logout.confirm.title":"ログアウト",
+  "profile.logout.confirm.description":"システムからログアウトしますか？",
+  "brand.popover.title":"プロジェクトチーム",
+  "brand.popover.create":"チームを作成",
+}

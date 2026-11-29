@@ -1,0 +1,94 @@
+{
+  "$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
+  "configVersion": 2,
+  "project": {
+    "name": "my-app3",
+    "directory": "./my-app3",
+    "template": "simple"
+  },
+  "toolchain": {
+    "packageManager": "pnpm",
+    "iconLibrary": "@ant-design/icons"
+  },
+  "layout": {
+    "theme": "light",
+    "layoutType": "leftMenu",
+    "splitMenu": false
+  },
+  "i18n": {
+    "locales": ["en-US", "zh-CN"],
+    "defaultLocale": "zh-CN"
+  },
+  "menu": [
+    {
+      "path": "/",
+      "icon": "HomeOutlined",
+      "label": {
+        "zh-CN": "仪表盘",
+        "en-US": "Dashboard"
+      },
+      "children": [
+        {
+          "path": "welcome",
+          "icon": "SmileOutlined",
+          "label": {
+            "zh-CN": "欢迎页",
+            "en-US": "Welcome"
+          }
+        },
+        {
+          "path":"transaction",
+          "icon":"BlockOutlined",
+          "label":{
+            "zh-CN": "业务管理",
+            "en-US": "Transaction"
+          },
+          "children": [
+            {
+              "path":"order",
+              "icon":"CarryOutOutlined",
+              "label":{
+                "zh-CN": "订单管理",
+                "en-US": "Order"
+              }
+            },
+            {
+              "path":"product",
+              "icon":"ProductOutlined",
+              "label":{
+                "zh-CN": "商品管理",
+                "en-US": "Product"
+              }
+            }
+          ]
+        },
+        {
+          "path": "system",
+          "icon": "DesktopOutlined",
+          "label": {
+            "zh-CN": "系统设置",
+            "en-US": "System"
+          },
+          "children": [
+            {
+              "path": "setting",
+              "icon": "SettingOutlined",
+              "label": {
+                "zh-CN": "参数设置",
+                "en-US": "Setting"
+              }
+            },
+            {
+              "path": "logs",
+              "icon": "CodeOutlined",
+              "label": {
+                "zh-CN": "系统日志",
+                "en-US": "Logs"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

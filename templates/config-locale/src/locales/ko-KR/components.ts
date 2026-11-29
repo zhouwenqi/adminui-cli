@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"밝음",
+  "setting.theme.dark":"어두움",
+  "setting.theme.system":"시스템",
+  "profile.popover.profile":"개인 프로필",
+  "profile.popover.notice":"알림",
+  "profile.popover.account":"계정",
+  "profile.popover.cacheclean":"캐시 지우기",
+  "profile.popover.upgrade":"업그레이드",
+  "profile.popover.logout":"로그아웃",
+  "profile.logout.confirm.title":"로그아웃",
+  "profile.logout.confirm.description":"로그아웃을 확인하시겠습니까?",
+  "brand.popover.title":"프로젝트 팀",
+  "brand.popover.create":"팀 생성",
+}

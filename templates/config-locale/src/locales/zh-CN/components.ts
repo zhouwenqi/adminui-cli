@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"明亮",
+  "setting.theme.dark":"黑暗",
+  "setting.theme.system": "系统",
+  "profile.popover.profile":"个人资料",
+  "profile.popover.notice":"待办提醒",
+  "profile.popover.account":"帐户",
+  "profile.popover.cacheclean":"清理缓存",
+  "profile.popover.upgrade":"升级",
+  "profile.popover.logout":"退出",
+  "profile.logout.confirm.title":"退出登录",
+  "profile.logout.confirm.description":"确认退出系统吗？",
+  "brand.popover.title":"项目团队",
+  "brand.popover.create":"创建团队",
+}

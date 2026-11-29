@@ -1,0 +1,15 @@
+export default {
+  "setting.theme.light":"Clair",
+  "setting.theme.dark":"Sombre",
+  "setting.theme.system": "Système",
+  "profile.popover.profile":"Profil personnel",
+  "profile.popover.notice":"Rappel",
+  "profile.popover.account":"Compte",
+  "profile.popover.cacheclean":"Vider le cache",
+  "profile.popover.upgrade":"Mettre à jour",
+  "profile.popover.logout":"Déconnexion",
+  "profile.logout.confirm.title":"Déconnexion",
+  "profile.logout.confirm.description":"Confirmer la déconnexion ?",
+  "brand.popover.title":"Équipe projet",
+  "brand.popover.create":"Créer une équipe",
+}

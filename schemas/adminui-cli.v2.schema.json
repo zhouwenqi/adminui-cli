@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
+  "title": "AdminUI CLI Project Config",
+  "description": "Configuration schema for initializing a frontend project with @adminui-dev/antd-layout via CLI.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "configVersion",
+    "project"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional JSON Schema reference URL."
+    },
+    "configVersion": {
+      "type": "integer",
+      "const": 2,
+      "description": "Configuration schema version."
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "minLength": 2,
+          "description": "Project package name in kebab-case."
+        },
+        "directory": {
+          "type": "string",
+          "description": "Target output directory path."
+        }
+      }
+    },
+    "brandInfo":{
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "title"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9-.@_]+$",
+          "minLength": 4,
+          "default":"adminui.dev",
+          "description": "Brand name in kebab-case."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "default":"@adminui-dev/antd-layout",
+          "description": "Brand title in kebab-case."
+        },
+        "url": {
+          "type": "string",
+          "default":"https://adminui.dev",
+          "description": "Brand url in kebab-case."
+        }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "packageManager": {
+          "type": "string",
+          "enum": [
+            "pnpm",
+            "npm",
+            "yarn",
+            "bun"
+          ],
+          "default":"pnpm",
+          "description": "Package manager used to install dependencies."
+        },
+        "iconLibrary": {
+          "type": "string",
+          "enum": ["@ant-design/icons","lucide-react"],
+          "default": "@ant-design/icons",
+          "description": "Icon package name, such as @ant-design/icons."
+        },
+        "settingsDrawer": {
+          "type": "boolean",
+          "default":false,
+          "description": "Whether to enable the layout settings drawer."
+        }
+      }
+    },
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "locales"
+      ],
+      "properties": {
+        "locales": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+            "enum": [
+              "en-US",
+              "zh-CN",
+              "zh-HK",
+              "ja-JP",
+              "ko-KR",
+              "fr-FR",
+              "fa-IR",
+              "ru-RU",
+              "de-DE",
+              "vi-VN"
+            ],
+            "description": "Locale code, such as en-US or zh-CN."
+          },
+          "description": "Supported locale codes for generating src/locales/*.ts."
+        },
+        "defaultLocale": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+          "enum": [
+            "en-US",
+            "zh-CN",
+            "zh-HK",
+            "ja-JP",
+            "ko-KR",
+            "fr-FR",
+            "fa-IR",
+            "ru-RU",
+            "de-DE",
+            "vi-VN"
+          ],
+          "description": "Default active locale."
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ],
+          "description": "Color theme mode."
+        },
+        "primaryColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Brand primary color in hex format."
+        },
+        "layoutType": {
+          "type": "string",
+          "enum": [
+            "leftMenu",
+            "headMenu"
+          ],
+          "default":"leftMenu",
+          "description": "Layout main menu display: 'headMenu' main menu at the top, 'leftMenu' main menu on the left"
+        },
+        "skinName":{
+          "type":"string",
+          "enum": [
+            "parkWavesLight",
+            "parkWavesDark",
+            "parkWavesNone",
+            "parkWavesSider"
+          ],
+          "description": "Built-in system themes for antd-layout."
+        },
+        "splitMenu": {
+          "type": "boolean",
+          "description": "Whether to split top and side menus."
+        },
+        "largeBrand": {
+          "type": "boolean",
+          "description": "Enlarged display of brand logo."
+        },
+        "asideMenuInline": {
+          "type": "boolean",
+          "description": "Inline submenus, otherwise floating display."
+        }
+      }
+    },
+    "menu": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/MenuNode"
+      },
+      "description": "Recursive navigation menu tree."
+    }
+  },
+  "$defs": {
+    "MenuNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "label"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Route segment or root path ('/'). CLI derives fullPath and sets name equal to path."
+        },
+        "icon": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$",
+          "description": "Icon component export name in PascalCase, such as Gauge or UsersRound."
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type":"string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+              },
+              "patternProperties": {
+                "^[a-z]{2}(-[A-Z]{2})?$": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "Localized menu titles keyed by locale code."
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/MenuNode"
+          },
+          "description": "Nested child menu nodes."
+        }
+      }
+    }
+  }
+}
