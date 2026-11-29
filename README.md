@@ -72,74 +72,76 @@ For projects that include menus, internationalization (i18n), or layout options,
 
 ```json
 { 
-"$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json", 
-"configVersion": 2, 
-"project": { 
-"name": "my-admin", 
-"directory": "./my-admin" 
-}, 
-"brandInfo": { 
-"name": "adminui.dev", 
-"title": "@adminui-dev/antd-layout", 
-"url": "https://adminui.dev" 
-}, 
-"toolchain": { 
-"packageManager": "pnpm", 
-"iconLibrary": "lucide-react", 
-"settingsDrawer": false 
-}, 
-"i18n": { 
-"locales": \[ 
-"en-US", 
-"zh-CN" 
-], 
-"defaultLocale": "zh-CN" 
-}, 
-"layout": { 
-"theme": "light", 
-"primaryColor": "#1677ff", 
-"layoutType": "leftMenu", 
-"skinName": "parkWavesLight", 
-"splitMenu": false, 
-"largeBrand": false, 
-"asideMenuInline": true 
-}, 
-"menu": \[ 
-{ 
-"path": "/", 
-"icon": "Gauge", 
-"label": { 
-"en-US": "Dashboard", 
-"zh-CN": "Dashboard" 
-} 
-}, 
-{ 
-"path": "/system", 
-"icon": "Settings", 
-"label": { 
-"en-US": "System", 
-"zh-CN": "System Management" 
-}, 
-"children": \[ 
-{ 
-"path": "users", 
-"icon": "UsersRound", 
-"label": { 
-"en-US": "Users", 
-"zh-CN": "User Management" 
-} 
-}, 
-{ 
-"path": "roles", 
-"icon": "ShieldCheck", 
-"label": { 
-"en-US": "Roles", 
-"zh-CN": "Role Management"
-}
-}
-]
-}
-]
+    "$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json", 
+    "configVersion": 2, 
+    "project": { 
+        "name": "my-admin", 
+        "directory": "./my-admin" 
+    }, 
+    "brandInfo": { 
+        "name": "adminui.dev", 
+        "title": "@adminui-dev/antd-layout", 
+        "url": "https://adminui.dev" 
+    }, 
+    "toolchain": { 
+        "packageManager": "pnpm", 
+        "iconLibrary": "lucide-react", 
+        "settingsDrawer": false 
+    }, 
+    "i18n": { 
+        "locales": [ 
+            "en-US", 
+            "zh-CN" 
+        ], 
+        "defaultLocale": "zh-CN" 
+    }, 
+    "layout": { 
+        "theme": "light", 
+        "primaryColor": "#1677ff", 
+        "layoutType": "leftMenu", 
+        "skinName": "parkWavesLight", 
+        "splitMenu": false, 
+        "largeBrand": false, 
+        "asideMenuInline": true 
+    }, 
+    "menu": [ 
+        { 
+            "path": "/", 
+            "icon": "Gauge", 
+            "label": { 
+                "en-US": "Dashboard", 
+                "zh-CN": "Dashboard" 
+            },
+            "children":[             
+                { 
+                    "path": "/system", 
+                    "icon": "Settings", 
+                    "label": { 
+                        "en-US": "System", 
+                        "zh-CN": "System Management" 
+                    }, 
+                    "children": [ 
+                        { 
+                            "path": "users", 
+                            "icon": "UsersRound", 
+                            "label": { 
+                                "en-US": "Users", 
+                                "zh-CN": "User Management" 
+                            } 
+                        }, 
+                        { 
+                            "path": "roles", 
+                            "icon": "ShieldCheck", 
+                            "label": { 
+                                "en-US": "Roles", 
+                                "zh-CN": "Role Management"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
 }
 ```
 
@@ -186,25 +188,25 @@ In an AI agent workflow, the following steps are recommended:
 ```bash
 cat <<'JSON' | adminui-cli --new --stdin --dry-run --json
 {
-"$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
-"configVersion": 2,
-"project": {
-"name": "my-admin",
-"directory": "./my-admin"
-},
-"i18n": {
-"locales": ["en-US", "zh-CN"],
-"defaultLocale": "zh-CN"
-},
-"menu": [
-{
-"path": "/",
-"label": {
-"en-US": "Dashboard",
-"zh-CN": "仪表盘"
-}
-}
-]
+    "$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
+    "configVersion": 2,
+    "project": {
+        "name": "my-admin",
+        "directory": "./my-admin"
+    },
+        "i18n": {
+        "locales": ["en-US", "zh-CN"],
+        "defaultLocale": "zh-CN"
+    },
+    "menu": [
+        {
+            "path": "/",
+            "label": {
+                "en-US": "Dashboard",
+                "zh-CN": "仪表盘"
+            }
+        }
+    ]
 }
 JSON
 ```
