@@ -5,7 +5,9 @@ export type SkinName =
   | 'parkWavesLight'
   | 'parkWavesDark'
   | 'parkWavesNone'
-  | 'parkWavesSider';
+  | 'parkWavesSider'
+  | 'blueSkyDark'
+  | 'blueSkyLight';
 
 export interface RawMenuNode {
   path: string;

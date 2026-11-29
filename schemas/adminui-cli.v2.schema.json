@@ -176,6 +176,8 @@
             "parkWavesLight",
             "parkWavesDark",
             "parkWavesNone",
+            "parkWavesSider",
+            "parkWavesNone",
             "parkWavesSider"
           ],
           "description": "Built-in system themes for antd-layout."

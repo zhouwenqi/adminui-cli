@@ -27,6 +27,7 @@ async function main() {
         .option('--no-install', 'skip dependency installation')
         .option('--force', 'force overwrite')
         .option('--json', 'output json data')
+        .option('--schema', 'Config-schema. json verification file')
         .option('-s,--stdin', 'config data for json')
         .option('-n,--new', 'create a new project')
         .option('-a,--add', 'add to an existing project')
