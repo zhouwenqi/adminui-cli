@@ -10,6 +10,7 @@ const promises_1 = __importDefault(require("node:fs/promises"));
 const node_path_1 = __importDefault(require("node:path"));
 const _2020_js_1 = __importDefault(require("ajv/dist/2020.js"));
 const ajv_formats_1 = __importDefault(require("ajv-formats"));
+const common_1 = require("./common");
 /** 1. 读取配置（支持 -f <file> 或 --stdin） */
 async function readConfigInput(opts) {
     if (opts.stdin || !process.stdin.isTTY) {
@@ -19,18 +20,18 @@ async function readConfigInput(opts) {
         }
         const raw = Buffer.concat(chunks).toString('utf8').trim();
         if (!raw) {
-            throw new Error('Standard input (std in) is empty, please pass in JSON configuration or use - f <config.json>');
+            throw (0, common_1.toCliError)('REQUIRE_CONFIG_JSON', `'Standard input (std in) is empty, please pass in JSON configuration or use - f <config.json>'`, Error);
         }
         return raw;
     }
     else if (opts.file) {
         return promises_1.default.readFile(node_path_1.default.resolve(process.cwd(), opts.file), 'utf8');
     }
-    throw new Error('Please specify the configuration file through - f<config. json>, or pass in JSON through -- stdin');
+    throw (0, common_1.toCliError)('REQUIRE_CONFIG_JSON', `'Please specify the configuration file through - f<config. json>, or pass in JSON through -- stdin'`, Error);
 }
 /** 加载 JSON Schema 文件 */
 async function loadSchema(opts) {
-    const schemaPath = opts.schema ?? node_path_1.default.resolve(__dirname, '../schemas/adminui-cli.v2.schema.json');
+    const schemaPath = opts.schema ?? node_path_1.default.resolve(__dirname, '../schemas/adminui-cli.v3.schema.json');
     const content = await promises_1.default.readFile(schemaPath, 'utf8');
     return JSON.parse(content);
 }

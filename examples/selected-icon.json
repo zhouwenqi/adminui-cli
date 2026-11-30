@@ -1,0 +1,73 @@
+{
+  "$schema": "https://adminui.dev/schemas/adminui-cli.v3.schema.json",
+  "configVersion": 3,
+  "project": {
+    "name": "my-app",
+    "directory": "./my-app"
+  },
+  "toolchain": {
+    "packageManager": "pnpm",
+    "iconLibrary": "@ant-design/icons"
+  },
+  "layout": {
+    "theme": "light",
+    "layoutType": "leftMenu",
+    "splitMenu": false
+  },
+  "menu": [
+    {
+      "path": "/",
+      "icon": "HomeOutlined",
+      "selectedIcon": "HomeFilled",
+      "label": "Dashboard",
+      "children": [
+        {
+          "path": "welcome",
+          "icon": "SmileOutlined",
+          "selectedIcon": "SmileFilled",
+          "label": "Welcome"
+        },
+        {
+          "path":"transaction",
+          "icon":"BlockOutlined",
+          "selectedIcon": "BlockFilled",
+          "label":"Transaction",
+          "children": [
+            {
+              "path":"order",
+              "icon":"CarryOutOutlined",
+              "selectedIcon": "CarryOutFilled",
+              "label":"Order"
+            },
+            {
+              "path":"product",
+              "icon":"ProductOutlined",
+              "selectedIcon": "ProductFilled",
+              "label":"Product"
+            }
+          ]
+        },
+        {
+          "path": "system",
+          "icon": "DesktopOutlined",
+          "selectedIcon": "DesktopFilled",
+          "label": "System",
+          "children": [
+            {
+              "path": "setting",
+              "icon": "SettingOutlined",
+              "selectedIcon": "SettingFilled",
+              "label": "Setting"
+            },
+            {
+              "path": "logs",
+              "icon": "CodeOutlined",
+              "selectedIcon": "CodeFilled",
+              "label": "Logs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

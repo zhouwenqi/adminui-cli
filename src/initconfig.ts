@@ -4,6 +4,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { OptionValues } from 'commander';
 import { ValidationIssue, RawMenuNode, CliConfig } from './types';
+import { toCliError } from './common'
 
 /** 1. 读取配置（支持 -f <file> 或 --stdin） */
 export async function readConfigInput(opts: OptionValues): Promise<string> {
@@ -14,19 +15,27 @@ export async function readConfigInput(opts: OptionValues): Promise<string> {
     }
     const raw = Buffer.concat(chunks).toString('utf8').trim();
     if (!raw) {
-      throw new Error('Standard input (std in) is empty, please pass in JSON configuration or use - f <config.json>');
+      throw toCliError(
+        'REQUIRE_CONFIG_JSON',
+        `'Standard input (std in) is empty, please pass in JSON configuration or use - f <config.json>'`,
+        Error
+      );
     }
     return raw;
   } else if (opts.file) {
     return fs.readFile(path.resolve(process.cwd(), opts.file), 'utf8');
   }
 
-  throw new Error('Please specify the configuration file through - f<config. json>, or pass in JSON through -- stdin');
+  throw toCliError(
+      'REQUIRE_CONFIG_JSON',
+      `'Please specify the configuration file through - f<config. json>, or pass in JSON through -- stdin'`,
+      Error
+    );
 }
 
 /** 加载 JSON Schema 文件 */
 export async function loadSchema(opts: OptionValues): Promise<Record<string, unknown>> {
-  const schemaPath = opts.schema ?? path.resolve(__dirname, '../schemas/adminui-cli.v2.schema.json');
+  const schemaPath = opts.schema ?? path.resolve(__dirname, '../schemas/adminui-cli.v3.schema.json');
   const content = await fs.readFile(schemaPath, 'utf8');
   return JSON.parse(content) as Record<string, unknown>;
 }

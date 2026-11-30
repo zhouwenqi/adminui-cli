@@ -5,7 +5,7 @@
 它把项目创建、布局参数、菜单树、国际化和依赖安装等操作收敛到一份 JSON 配置中。AI 可以先生成配置，再通过文件或标准输入交给 CLI 执行；开发者也可以直接使用命令行参数完成常见操作。
 
 * 布局组件文档：[https://adminui.dev](https://adminui.dev)
-* 配置 Schema：[`adminui-cli.v2.schema.json`](https://adminui.dev/schemas/adminui-cli.v2.schema.json)
+* 配置 Schema：[`adminui-cli.v3.schema.json`](https://adminui.dev/schemas/adminui-cli.v3.schema.json)
 * npm 包：[`adminui-cli`](https://www.npmjs.com/package/adminui-cli)
 
 > 本工具围绕 `@adminui-dev/antd-layout` 工作。它不是通用 React 项目脚手架，生成结果及可用配置以当前 CLI 版本和对应模板为准。
@@ -52,7 +52,7 @@ adminui-cli \[options]
 |`--project <project-name>`|指定项目名称。|
 |`--skin <name>`|指定要添加的 Skin名称。|
 
-`--new` 与 `--add` 表示两种不同的工作模式。创建项目时通常需要指定模板；向已有项目添加内容时，通常需要指定 Skin。具体参数组合以 CLI 当前版本的参数校验为准。
+`--new` 与 `--template` 都是创建初始化项目，前者需要通过配置文件更细致的创建项目，需要提供 `--file <file>`配置文件， `--template` 则是通过指定模版创建，需要指定 `<template-name>` 与 `--project <project-name>`, 而 `--add` 与前者都不同，它是向已有项目添加内容时，需要指定皮肤名称 `<name>`。具体参数组合以 CLI 当前版本的参数校验为准
 
 ## 创建项目
 
@@ -76,8 +76,8 @@ adminui-cli --template adminui-simple --project my-admin --no-install
 
 ```json
 {
-  "$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
-  "configVersion": 2,
+  "$schema": "https://adminui.dev/schemas/adminui-cli.v3.schema.json",
+  "configVersion": 3,
   "project": {
     "name": "my-admin",
     "directory": "./my-admin"
@@ -192,8 +192,8 @@ generate-admin-config | adminui-cli --new --stdin
 ```bash
 cat <<'JSON' | adminui-cli --new --stdin --dry-run --json
 {
-  "$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
-  "configVersion": 2,
+  "$schema": "https://adminui.dev/schemas/adminui-cli.v3.schema.json",
+  "configVersion": 3,
   "project": {
     "name": "my-admin",
     "directory": "./my-admin"
@@ -234,12 +234,12 @@ adminui-cli --add --skin parkWavesLight
 
 ## 配置文件说明
 
-配置文件采用 JSON 格式，当前版本为 `configVersion: 2`。建议在文件中声明 `$schema`，以便编辑器、AI 工具和 JSON Schema 校验器提供自动补全与结构检查。
+配置文件采用 JSON 格式，当前版本为 `configVersion: 3`。建议在文件中声明 `$schema`，以便编辑器、AI 工具和 JSON Schema 校验器提供自动补全与结构检查。
 
 Schema 地址：
 
 ```text
-https://adminui.dev/schemas/adminui-cli.v2.schema.json
+https://adminui.dev/schemas/adminui-cli.v3.schema.json
 ```
 
 Schema 规范：JSON Schema Draft 2020-12。
@@ -249,7 +249,7 @@ Schema 规范：JSON Schema Draft 2020-12。
 |字段|类型|说明|
 |-|-|-|
 |`$schema`|`string`|JSON Schema 地址，建议填写官方 Schema URL。|
-|`configVersion`|`integer`|配置版本，当前必须为 `2`。|
+|`configVersion`|`integer`|配置版本，当前必须为 `3`。|
 |`project`|`object`|项目名称和目标目录。|
 |`brandInfo`|`object`|项目品牌名称、标题和站点地址。|
 |`toolchain`|`object`|包管理器、图标库和设置抽屉选项。|
@@ -272,9 +272,10 @@ Schema 规范：JSON Schema Draft 2020-12。
 |-|-|-|
 |`name`|`string`|品牌标识，默认值为 `adminui.dev`。|
 |`title`|`string`|品牌标题，默认值为 `@adminui-dev/antd-layout`。|
+|`logo`|`string`|品牌Logo地址(URL)，默认值为模版自带的图标。|
 |`url`|`string`|品牌网址，默认值为 `https://adminui.dev`。|
 
-如果提供 `brandInfo`，其中 `name` 和 `title` 为必填字段。
+如果提供 `brandInfo`，其中 `name` 和 `title` 为必填字段，`logo`必须是公网可访问的 `URL` 地址，或者不填写等项目创建完之后再进行补充。
 
 ### `toolchain`
 
@@ -370,7 +371,8 @@ Schema 当前允许的语言代码：
 |字段|类型|说明|
 |-|-|-|
 |`path`|`string`|必填，路由片段或根路径 `/`。|
-|`icon`|`string`|可选，图标组件导出名称，使用 PascalCase，例如 `Gauge`、`UsersRound`。|
+|`icon`|`string`|可选，图标组件导出名称，使用 PascalCase，例如 `CameraOutlined`、`BulbOutlined`。|
+|`selectedIcon`|`string`|可选，选中菜单项图标组件导出名称，使用 PascalCase，例如 `CameraFilled`、`BulbFilled`。|
 |`label`|`string \| object`|必填，菜单标题；可以是普通字符串，也可以是按语言代码组织的对象。|
 |`children`|`MenuNode\[]`|可选，子菜单节点，结构与父节点相同。|
 
@@ -405,6 +407,14 @@ Schema 当前允许的语言代码：
 }
 ```
 
+`selectedIcon` 与 `icon` 一样的规则，用于菜单项选中替换 `icon` 显示。例如：
+```json
+{
+  "icon": "CameraOutlined",
+  "selectedIcon": "CameraFilled"
+}
+```
+
 ## AI Agent 集成建议
 
 如果你正在为 AI Agent 提供 `@adminui-dev/antd-layout` 项目生成能力，推荐将 CLI 作为实际执行层，而不是让模型直接拼接文件或自行执行大量 shell 命令。
@@ -429,7 +439,7 @@ adminui-cli --new --stdin --dry-run --json
 ## 版本与兼容性
 
 * 配置文件通过 `configVersion` 标识结构版本。
-* 当前 Schema 版本：`2`。
+* 当前 Schema 版本：`3`。
 * Schema 的字段、约束和枚举值以官方发布文件为准。
 * 当配置结构发生不兼容变化时，应发布新的配置版本，并同步更新 Schema 和本文档。
 
@@ -438,7 +448,7 @@ adminui-cli --new --stdin --dry-run --json
 * [AdminUI 官方网站](https://adminui.dev)
 * [@adminui-dev/antd-layout](https://www.npmjs.com/package/@adminui-dev/antd-layout)
 * [adminui-cli npm](https://www.npmjs.com/package/adminui-cli)
-* [配置 Schema v2](https://adminui.dev/schemas/adminui-cli.v2.schema.json)
+* [配置 Schema v3](https://adminui.dev/schemas/adminui-cli.v3.schema.json)
 
 ## License
 

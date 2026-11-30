@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { toCliError } from './common'
 
 function escapeHtml(text: string): string {
   return text
@@ -24,7 +25,11 @@ export async function updateIndexHtmlTitle(
     if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
       return;
     }
-    throw err;
+    throw toCliError(
+      'UPDATE_FILE_FAILED',
+      `'Failed to update file [src/index.html]'`,
+      err
+    );
   }
 
   const safeTitle = escapeHtml(projectName);

@@ -12,6 +12,7 @@ export type SkinName =
 export interface RawMenuNode {
   path: string;
   icon?: string;
+  selectedIcon?:string;
   label: Record<string, string> | string;
   children?: RawMenuNode[];
 }
@@ -21,6 +22,7 @@ export interface NormalizedMenuNode {
   name: string;
   fullPath: string;
   icon?: string;
+  selectedIcon?:string;
   label: Record<string, string> | string;
   children?: NormalizedMenuNode[];
 }
@@ -35,6 +37,7 @@ export interface CliConfig {
   brandInfo?: {
     name: string;
     title: string;
+    logo?: string;
     url?: string;
   }
   toolchain: {
@@ -71,4 +74,49 @@ export interface LocaleMeta {
   messagesImportPath: string;
   name: string;
   flag: string;
+}
+
+export type CommandName = 'new' | 'template' | 'add' | 'schema' | 'unknown';
+
+export interface CliErrorPayload {
+  code: string;
+  message: string;
+  issues?: ValidationIssue[];
+}
+
+export interface CliJsonOutput<T = Record<string, unknown>> {
+  ok: boolean;
+  command: CommandName;
+  dryRun?: boolean;
+  data?: T;
+  error?: CliErrorPayload;
+}
+
+export class CliError extends Error {
+  constructor(
+    public readonly code: string,
+    message: string,
+    options?: {
+      issues?: ValidationIssue[];
+      details?: ErrorDetail[];
+      exitCode?: number;
+    }
+  ) {
+    super(message);
+    this.name = 'CliError';
+    this.issues = options?.issues;
+    this.details = options?.details;
+    this.exitCode = options?.exitCode ?? 1;
+    Object.setPrototypeOf(this, new.target.prototype);
+  }
+
+  public readonly issues?: ValidationIssue[];
+  public readonly details?: ErrorDetail[];
+  public readonly exitCode: number;
+}
+
+export interface ErrorDetail {
+  target?: string;
+  reason?: string;
+  suggestion?: string;
 }

@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.updateIndexHtmlTitle = updateIndexHtmlTitle;
 const promises_1 = __importDefault(require("node:fs/promises"));
 const node_path_1 = __importDefault(require("node:path"));
+const common_1 = require("./common");
 function escapeHtml(text) {
     return text
         .replaceAll('&', '&amp;')
@@ -25,7 +26,7 @@ async function updateIndexHtmlTitle(targetDir, projectName) {
         if (err.code === 'ENOENT') {
             return;
         }
-        throw err;
+        throw (0, common_1.toCliError)('UPDATE_FILE_FAILED', `'Failed to update file [src/index.html]'`, err);
     }
     const safeTitle = escapeHtml(projectName);
     const titleTag = `<title>${safeTitle}</title>`;

@@ -7,152 +7,183 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.applyAntdSkin = applyAntdSkin;
 const node_path_1 = __importDefault(require("node:path"));
 const chalk_1 = __importDefault(require("chalk"));
+const commander_1 = require("commander");
+const types_1 = require("./types");
 const packs_1 = require("./packs");
 const initconfig_1 = require("./initconfig");
 const pages_1 = require("./pages");
 const generate_1 = require("./generate");
 const locale_1 = require("./locale");
-const commander_1 = require("commander");
-/** Apply built-in skins in the target project when layout.skinName exists */
+function resolveCommand(opts) {
+    if (opts.new || opts.stdin)
+        return 'new';
+    if (opts.template)
+        return 'template';
+    if (opts.add)
+        return 'add';
+    return 'unknown';
+}
+function reportSuccess(jsonMode, command, data, humanMessage, dryRun = false) {
+    if (jsonMode) {
+        const payload = {
+            ok: true,
+            command,
+            ...(dryRun ? { dryRun: true } : {}),
+            data,
+        };
+        console.log(JSON.stringify(payload, null, 2));
+    }
+    else {
+        console.log(humanMessage);
+    }
+}
+function reportError(jsonMode, command, err) {
+    if (jsonMode) {
+        const payload = {
+            ok: false,
+            command,
+            error: {
+                code: err.code,
+                message: err.message,
+                ...(err.issues?.length ? { issues: err.issues } : {}),
+            },
+        };
+        console.error(JSON.stringify(payload, null, 2));
+    }
+    else {
+        console.error(chalk_1.default.redBright(`[${err.code}] ${err.message}`));
+        if (err.issues?.length) {
+            for (const item of err.issues) {
+                console.error(`  - [${item.stage}] ${item.path}: ${item.message}`);
+            }
+        }
+    }
+    process.exitCode = err.exitCode;
+}
 async function applyAntdSkin(skinName, targetDir) {
     if (!skinName)
         return;
     await (0, packs_1.runCmd)('npx', ['create-antd-skin@latest', skinName], targetDir);
 }
-async function main() {
-    commander_1.program
-        .name('adminui-cli')
-        .description('Adminui-cli quickly builds projects')
-        .option('--dry-run', 'preview without executing')
-        .option('--no-install', 'skip dependency installation')
-        .option('--force', 'force overwrite')
-        .option('--json', 'output json data')
-        .option('--schema', 'Config-schema. json verification file')
-        .option('-s,--stdin', 'config data for json')
-        .option('-n,--new', 'create a new project')
-        .option('-a,--add', 'add to an existing project')
-        .option('-t,--template <template-name>', 'template for create project')
-        .option('-f,--file <file>', 'config.json for --new')
-        .option('--project <project-name>', 'project name --template')
-        .option('--skin <name>', 'skin for --add')
-        .allowExcessArguments(false)
-        .parse(process.argv);
-    const opts = commander_1.program.opts();
-    let parsed;
-    if (opts.new || opts.stdin) {
+async function runCommand(opts, command) {
+    const jsonMode = Boolean(opts.json);
+    const dryRun = Boolean(opts.dryRun);
+    if (command === 'unknown') {
+        throw new types_1.CliError('MISSING_COMMAND', 'One of --new, --stdin, --template, or --add is required.');
+    }
+    if (command === 'new') {
+        let parsed;
         try {
             const rawText = await (0, initconfig_1.readConfigInput)(opts);
             parsed = JSON.parse(rawText);
         }
         catch (err) {
-            const issue = {
-                stage: 'parse',
-                path: '/',
-                message: err instanceof Error ? err.message : String(err),
-            };
-            if (opts.json) {
-                console.error(JSON.stringify({ ok: false, issues: [issue] }, null, 2));
-            }
-            else {
-                console.error(`[parse error] ${issue.message}`);
-            }
-            process.exit(1);
+            const message = err instanceof Error ? err.message : String(err);
+            throw new types_1.CliError('CONFIG_PARSE_ERROR', message, {
+                issues: [{ stage: 'parse', path: '/', message },]
+            });
         }
         const schema = await (0, initconfig_1.loadSchema)(opts);
         const issues = (0, initconfig_1.validateConfig)(parsed, schema);
         if (issues.length > 0) {
-            if (opts.json) {
-                console.error(JSON.stringify({ ok: false, issues }, null, 2));
-            }
-            else {
-                console.error(chalk_1.default.bgRedBright('Configuration verification failed:'));
-                for (const item of issues) {
-                    console.error(`- [${item.stage}] ${item.path}: ${item.message}`);
-                }
-            }
-            process.exit(1);
+            throw new types_1.CliError('CONFIG_VALIDATION_FAILED', 'Configuration validation failed.', { issues });
         }
         const config = parsed;
         const targetDir = node_path_1.default.resolve(process.cwd(), config.project.directory);
         const normalizedTree = (0, generate_1.normalizeMenuTree)(config.menu);
-        if (opts.dryRun) {
-            const result = {
-                ok: true,
-                dryRun: true,
+        const usedIcons = (0, generate_1.collectUsedIcons)(normalizedTree);
+        if (dryRun) {
+            reportSuccess(jsonMode, command, {
                 targetDir,
-                locales: config.i18n?.locales,
-                usedIcons: (0, generate_1.collectUsedIcons)(normalizedTree),
-            };
-            console.log(JSON.stringify(result, null, 2));
+                locales: config.i18n?.locales ?? [],
+                usedIcons,
+            }, `Dry-run passed. Target directory: ${targetDir}`, true);
             return;
         }
-        const configTemplateDir = config.i18n ? "config-locale" : "config-simple";
-        await (0, generate_1.copyTemplate)(configTemplateDir, targetDir, opts.force);
+        const configTemplateDir = config.i18n ? 'config-locale' : 'config-simple';
+        await (0, generate_1.copyTemplate)(configTemplateDir, targetDir, Boolean(opts.force));
         if (config.i18n) {
             await (0, locale_1.generateLocaleMessages)(normalizedTree, config.i18n.locales, targetDir);
-            await (0, locale_1.applyLayoutI18n)(targetDir, config.i18n?.locales);
+            await (0, locale_1.applyLayoutI18n)(targetDir, config.i18n.locales);
         }
         await (0, generate_1.generateLayoutFiles)(config, normalizedTree, targetDir);
-        await (0, generate_1.generateRoutesAndPages)({ "targetDir": targetDir, menu: normalizedTree });
-        const homeTitle = config.brandInfo ? config.brandInfo.name : config.project.name;
+        await (0, generate_1.generateRoutesAndPages)({ targetDir, menu: normalizedTree });
+        const homeTitle = config.brandInfo?.name ?? config.project.name;
         await (0, pages_1.updateIndexHtmlTitle)(targetDir, homeTitle);
-        if (opts.install) {
-            if (config.toolchain?.iconLibrary) {
-                await (0, packs_1.installProjectDependencies)(config.toolchain.packageManager, targetDir, [config.toolchain.iconLibrary]);
-            }
+        if (opts.install && config.toolchain?.iconLibrary) {
+            await (0, packs_1.installProjectDependencies)(config.toolchain.packageManager, targetDir, [config.toolchain.iconLibrary]);
         }
-        const iconLibrary = config.toolchain.iconLibrary ?? "@ant-design/icons";
+        const iconLibrary = config.toolchain?.iconLibrary ?? '@ant-design/icons';
         await (0, generate_1.replaceComponentsFile)(targetDir, configTemplateDir, iconLibrary);
-        if (config.layout.skinName) {
+        if (config.layout?.skinName) {
             await applyAntdSkin(config.layout.skinName, targetDir);
         }
-        if (opts.json) {
-            console.log(JSON.stringify({ ok: true, targetDir }, null, 2));
-        }
-        else {
-            console.log(chalk_1.default.greenBright(`✓`) + ` Project initialization complete : ${targetDir}`);
-        }
+        reportSuccess(jsonMode, command, { targetDir, locales: config.i18n?.locales ?? [], usedIcons }, `${chalk_1.default.greenBright('✓')} Project initialization complete: ${targetDir}`);
+        return;
     }
-    else if (opts.template) {
+    if (command === 'template') {
         if (!opts.project) {
-            console.error('Error: --template requires either --porject <name>.');
-            process.exit(1);
+            throw new types_1.CliError('MISSING_PROJECT_NAME', '--template requires --project <name>.');
         }
         if (!/^[a-zA-Z0-9_-]{2,18}$/.test(opts.project)) {
-            console.error(`Error: The project name can only consist of 18 [a-zA-Z-_].`);
-            process.exit(1);
+            throw new types_1.CliError('INVALID_PROJECT_NAME', 'Project name must match /^[a-zA-Z0-9_-]{2,18}$/.');
+        }
+        if (!['adminui-max', 'adminui-simple'].includes(opts.template)) {
+            throw new types_1.CliError('INVALID_TEMPLATE', 'Template must be one of: adminui-max, adminui-simple.');
         }
         const targetDir = node_path_1.default.resolve(process.cwd(), opts.project);
-        if (['adminui-max', 'adminui-simple'].includes(opts.template)) {
-            await (0, generate_1.copyTemplate)(opts.template, targetDir, opts.force);
-            if (opts.install) {
-                await (0, packs_1.installProjectDependencies)("pnpm", targetDir, []);
-            }
-            if (opts.json) {
-                console.log(JSON.stringify({ ok: true, targetDir }, null, 2));
-            }
-            else {
-                console.log(chalk_1.default.greenBright(`✓`) + ` Project initialization complete : ${targetDir}`);
-            }
+        if (dryRun) {
+            reportSuccess(jsonMode, command, { targetDir, template: opts.template }, `Dry-run passed. Target directory: ${targetDir}`, true);
+            return;
         }
-        else {
-            console.error(`Error: You can only select from the following templates: ["adminui-max", "adminui-simple"]`);
-            process.exit(1);
+        await (0, generate_1.copyTemplate)(opts.template, targetDir, Boolean(opts.force));
+        if (opts.install) {
+            await (0, packs_1.installProjectDependencies)('pnpm', targetDir, []);
         }
+        reportSuccess(jsonMode, command, { targetDir, template: opts.template }, `${chalk_1.default.greenBright('✓')} Project initialization complete: ${targetDir}`);
+        return;
     }
-    else if (opts.add && opts.skin) {
+    if (command === 'add') {
         if (!opts.skin) {
-            console.error('Error: --add requires either --skin <name>.');
-            process.exit(1);
+            throw new types_1.CliError('MISSING_SKIN_NAME', '--add requires --skin <name>.');
         }
-        await applyAntdSkin(opts.skin, node_path_1.default.resolve(process.cwd()));
-    }
-    if (!opts.new && !opts.add && !opts.template && !opts.stdin) {
-        console.error('Error: one of --new or --add or --template or --stdin is required.');
-        process.exit(1);
+        const targetDir = node_path_1.default.resolve(process.cwd());
+        if (dryRun) {
+            reportSuccess(jsonMode, command, { targetDir, skin: opts.skin }, `Dry-run passed. Target directory: ${targetDir}`, true);
+            return;
+        }
+        await applyAntdSkin(opts.skin, targetDir);
+        reportSuccess(jsonMode, command, { targetDir, skin: opts.skin }, `${chalk_1.default.greenBright('✓')} Applied skin "${opts.skin}" to ${targetDir}`);
     }
 }
-main().catch((err) => {
-    console.error(chalk_1.default.redBright(err instanceof Error ? err.message : String(err)));
-    process.exit(1);
-});
+async function main() {
+    commander_1.program
+        .name('adminui-cli')
+        .description('Quickly create a project using the @adminui-dev/antd-layout component')
+        .option('--dry-run', 'preview without executing')
+        .option('--no-install', 'skip dependency installation')
+        .option('--force', 'force overwrite')
+        .option('--json', 'Output data in JSON format')
+        .option('--schema', 'Constrain the `config.schema.json` specification file')
+        .option('-s,--stdin', 'Receive JSON data in the response')
+        .option('-n,--new', 'Create a project based on a JSON configuration file')
+        .option('-a,--add', 'add to an existing project')
+        .option('-t,--template <template-name>', 'Create a project using a template')
+        .option('-f,--file <file>', 'Specify the config.json configuration file for --new')
+        .option('--project <project-name>', 'Specify the template name for --template')
+        .option('--skin <name>', 'Specify the system skin name for --add')
+        .allowExcessArguments(false)
+        .parse(process.argv);
+    const opts = commander_1.program.opts();
+    const command = resolveCommand(opts);
+    try {
+        await runCommand(opts, command);
+    }
+    catch (err) {
+        const cliErr = err instanceof types_1.CliError
+            ? err
+            : new types_1.CliError('EXECUTION_ERROR', err instanceof Error ? err.message : String(err));
+        reportError(Boolean(opts.json), command, cliErr);
+    }
+}
+main();
