@@ -12,7 +12,6 @@ import { toCliError } from './common'
 
 
 const ICON_PLACEHOLDER_RE = /"__ADMINUI_ICON_START__(.+?)__ADMINUI_ICON_END__"/g;
-const ICON2_PLACEHOLDER_RE = /"__ADMINUI_SELECTED_ICON_START__(.+?)__ADMINUI_SELECTED_ICON_END__"/g;
 function getErrorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
@@ -135,7 +134,7 @@ function serializeMenuNodeBrute(node: RawMenuNode, indent = 2): string {
     lines.push(`${inner}icon: "__ADMINUI_ICON_START__${node.icon}__ADMINUI_ICON_END__",`);
   }
   if (node.selectedIcon) {
-    lines.push(`${inner}icon: "__ADMINUI_SELECTED_ICON_START__${node.selectedIcon}__ADMINUI_SELECTED_ICON_END__",`);
+    lines.push(`${inner}selectedIcon: "__ADMINUI_ICON_START__${node.selectedIcon}__ADMINUI_ICON_END__",`);
   }
 
   if (node.children?.length) {
@@ -171,7 +170,6 @@ export async function generateLayoutFiles(
 
     const finalMenuCode =
       importBlock +
-      rawMenuBlock.replace(ICON2_PLACEHOLDER_RE, (_, iconName: string) => `<${iconName} />`);
       rawMenuBlock.replace(ICON_PLACEHOLDER_RE, (_, iconName: string) => `<${iconName} />`);
 
     await fs.writeFile(path.join(layoutsDir, 'menuData.tsx'), finalMenuCode, 'utf8');

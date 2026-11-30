@@ -29,8 +29,8 @@
         },
         {
           "path":"transaction",
-          "icon":"BlockOutlined",
-          "selectedIcon": "BlockFilled",
+          "icon":"CrownOutlined",
+          "selectedIcon": "CrownFilled",
           "label":"Transaction",
           "children": [
             {
