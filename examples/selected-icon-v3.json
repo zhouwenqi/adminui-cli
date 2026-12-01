@@ -49,8 +49,8 @@
         },
         {
           "path": "system",
-          "icon": "DesktopOutlined",
-          "selectedIcon": "DesktopFilled",
+          "icon": "MessageOutlined",
+          "selectedIcon": "MessageFilled",
           "label": "System",
           "children": [
             {

@@ -14,7 +14,6 @@ const node_path_1 = __importDefault(require("node:path"));
 const types_1 = require("./types");
 const common_1 = require("./common");
 const ICON_PLACEHOLDER_RE = /"__ADMINUI_ICON_START__(.+?)__ADMINUI_ICON_END__"/g;
-const ICON2_PLACEHOLDER_RE = /"__ADMINUI_SELECTED_ICON_START__(.+?)__ADMINUI_SELECTED_ICON_END__"/g;
 function getErrorMessage(err) {
     return err instanceof Error ? err.message : String(err);
 }
@@ -113,7 +112,7 @@ function serializeMenuNodeBrute(node, indent = 2) {
         lines.push(`${inner}icon: "__ADMINUI_ICON_START__${node.icon}__ADMINUI_ICON_END__",`);
     }
     if (node.selectedIcon) {
-        lines.push(`${inner}icon: "__ADMINUI_SELECTED_ICON_START__${node.selectedIcon}__ADMINUI_SELECTED_ICON_END__",`);
+        lines.push(`${inner}selectedIcon: "__ADMINUI_ICON_START__${node.selectedIcon}__ADMINUI_ICON_END__",`);
     }
     if (node.children?.length) {
         const childrenStr = node.children
@@ -136,8 +135,7 @@ async function generateLayoutFiles(config, tree, targetDir) {
         const menuData = tree.map((n) => serializeMenuNodeBrute(n, 2)).join(',\n');
         const rawMenuBlock = `import type { MenuData } from "@adminui-dev/antd-layout";\nexport const menuData: MenuData = \n${menuData}\n;\n`;
         const finalMenuCode = importBlock +
-            rawMenuBlock.replace(ICON2_PLACEHOLDER_RE, (_, iconName) => `<${iconName} />`);
-        rawMenuBlock.replace(ICON_PLACEHOLDER_RE, (_, iconName) => `<${iconName} />`);
+            rawMenuBlock.replace(ICON_PLACEHOLDER_RE, (_, iconName) => `<${iconName} />`);
         await promises_1.default.writeFile(node_path_1.default.join(layoutsDir, 'menuData.tsx'), finalMenuCode, 'utf8');
         const locale = config.i18n ? (config.i18n.defaultLocale ?? config.i18n.locales[0]) : undefined;
         const brandInfo = config.brandInfo ?? {

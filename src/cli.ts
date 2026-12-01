@@ -2,7 +2,7 @@
 import path from 'node:path';
 import chalk from 'chalk';
 import { program } from 'commander';
-import { CliConfig, SkinName, TemplateType, IconLibrary,CommandName,CliJsonOutput,CliError } from './types';
+import { CliConfig, SkinName, TemplateType, IconLibrary,CommandName,CliJsonOutput,CliError, SKIN_NAMES } from './types';
 import { installProjectDependencies, runCmd } from './packs';
 import { readConfigInput, loadSchema, validateConfig } from './initconfig';
 import { updateIndexHtmlTitle } from './pages';
@@ -12,7 +12,7 @@ import {
   normalizeMenuTree,
   collectUsedIcons,
   generateRoutesAndPages,
-  replaceComponentsFile,  
+  replaceComponentsFile,
 
 } from './generate';
 import { generateLocaleMessages, applyLayoutI18n } from './locale';
@@ -171,6 +171,7 @@ async function runCommand(opts: Record<string, any>, command: CommandName): Prom
   }
 
   if (command === 'template') {
+    const TEMPLATE_NAMES = ['adminui-max', 'adminui-simple']
     if (!opts.project) {
       throw new CliError('MISSING_PROJECT_NAME', '--template requires --project <name>.');
     }
@@ -180,7 +181,7 @@ async function runCommand(opts: Record<string, any>, command: CommandName): Prom
         'Project name must match /^[a-zA-Z0-9_-]{2,18}$/.'
       );
     }
-    if (!['adminui-max', 'adminui-simple'].includes(opts.template)) {
+    if (!TEMPLATE_NAMES.includes(opts.template)) {
       throw new CliError(
         'INVALID_TEMPLATE',
         'Template must be one of: adminui-max, adminui-simple.'
@@ -214,6 +215,16 @@ async function runCommand(opts: Record<string, any>, command: CommandName): Prom
   }
 
   if (command === 'add') {
+    if (opts.list) {
+      reportSuccess(
+        jsonMode,
+        command,
+        { 'skinNames':SKIN_NAMES },
+        `skin names: ${SKIN_NAMES.join(",")}`,
+        true
+      );
+      return;
+    }
     if (!opts.skin) {
       throw new CliError('MISSING_SKIN_NAME', '--add requires --skin <name>.');
     }
@@ -255,6 +266,7 @@ async function main() {
     .option('-f,--file <file>', 'Specify the config.json configuration file for --new')
     .option('--project <project-name>', 'Specify the template name for --template')
     .option('--skin <name>', 'Specify the system skin name for --add')
+    .option('-l,--list', 'Get a list of skin names for --add')
     .allowExcessArguments(false)
     .parse(process.argv);
 

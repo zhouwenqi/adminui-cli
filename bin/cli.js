@@ -122,13 +122,14 @@ async function runCommand(opts, command) {
         return;
     }
     if (command === 'template') {
+        const TEMPLATE_NAMES = ['adminui-max', 'adminui-simple'];
         if (!opts.project) {
             throw new types_1.CliError('MISSING_PROJECT_NAME', '--template requires --project <name>.');
         }
         if (!/^[a-zA-Z0-9_-]{2,18}$/.test(opts.project)) {
             throw new types_1.CliError('INVALID_PROJECT_NAME', 'Project name must match /^[a-zA-Z0-9_-]{2,18}$/.');
         }
-        if (!['adminui-max', 'adminui-simple'].includes(opts.template)) {
+        if (!TEMPLATE_NAMES.includes(opts.template)) {
             throw new types_1.CliError('INVALID_TEMPLATE', 'Template must be one of: adminui-max, adminui-simple.');
         }
         const targetDir = node_path_1.default.resolve(process.cwd(), opts.project);
@@ -144,6 +145,10 @@ async function runCommand(opts, command) {
         return;
     }
     if (command === 'add') {
+        if (opts.list) {
+            reportSuccess(jsonMode, command, { 'skinNames': types_1.SKIN_NAMES }, `skin names: ${types_1.SKIN_NAMES.join(",")}`, true);
+            return;
+        }
         if (!opts.skin) {
             throw new types_1.CliError('MISSING_SKIN_NAME', '--add requires --skin <name>.');
         }
@@ -172,6 +177,7 @@ async function main() {
         .option('-f,--file <file>', 'Specify the config.json configuration file for --new')
         .option('--project <project-name>', 'Specify the template name for --template')
         .option('--skin <name>', 'Specify the system skin name for --add')
+        .option('-l,--list', 'Get a list of skin names for --add')
         .allowExcessArguments(false)
         .parse(process.argv);
     const opts = commander_1.program.opts();

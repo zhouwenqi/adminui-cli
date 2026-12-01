@@ -51,6 +51,7 @@ adminui-cli \[options]
 |`-f, --file <file>`|从指定 JSON 文件读取配置。|
 |`--project <project-name>`|指定项目名称。|
 |`--skin <name>`|指定要添加的 Skin名称。|
+|`-l, --list`|获取要添加内容的名称列表，例如：皮肤名称列表|
 
 `--new` 与 `--template` 都是创建初始化项目，前者需要通过配置文件更细致的创建项目，需要提供 `--file <file>`配置文件， `--template` 则是通过指定模版创建，需要指定 `<template-name>` 与 `--project <project-name>`, 而 `--add` 与前者都不同，它是向已有项目添加内容时，需要指定皮肤名称 `<name>`。具体参数组合以 CLI 当前版本的参数校验为准
 
@@ -230,6 +231,11 @@ adminui-cli --add --skin parkWavesLight
 ```bash
 cd my-admin
 adminui-cli --add --skin parkWavesLight
+```
+
+`--list` 获取皮肤名称列表
+```bash
+adminui-cli --add --list --json
 ```
 
 ## 配置文件说明

@@ -49,6 +49,7 @@ adminui-cli [options]
 | `-f, --file <file>` | Read configuration from a specified JSON file. |
 | `--project <project-name>` | Specify the project name. |
 | `--skin <name>` | Specify the name of the skin to be added. |
+|`-l, --list`|Obtain a list of names for the content to be added—for example, a list of skin names.|
 
 Both `--new` and `--template` are used to initialize a new project. The `--new` option allows for more granular project creation via a configuration file (which must be provided using `--file <file>`), whereas `--template` creates a project based on a specific template (requiring both a `<template-name>` and a `--project <project-name>`). The `--add` option, by contrast, is used to incorporate additional content into an existing project; it requires specifying the name of the skin to be added. The specific combination of parameters is subject to the validation rules of the current version of the CLI.
 
@@ -224,6 +225,11 @@ If your current CLI version requires commands to be executed from within the pro
 ```bash
 cd my-admin
 adminui-cli --add --skin parkWavesLight
+```
+
+`--list` Get a list of skin names
+```bash
+adminui-cli --add --list --json
 ```
 
 ## Configuration File Details
