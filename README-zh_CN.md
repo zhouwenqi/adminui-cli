@@ -288,7 +288,7 @@ Schema 规范：JSON Schema Draft 2020-12。
 |字段|类型|可选值 / 默认值|说明|
 |-|-|-|-|
 |`packageManager`|`string`|`pnpm`（默认）、`npm`、`yarn`、`bun`|依赖安装使用的包管理器。|
-|`iconLibrary`|`string`|`@ant-design/icons`（默认）、`lucide-react`|项目使用的图标库。|
+|`iconLibrary`|`string`|`@ant-design/icons`（默认）、`lucide-react`、`@tabler/icons-react`、`iconoir-react`|项目使用的图标库。|
 |`settingsDrawer`|`boolean`|`false`|是否启用布局设置抽屉。|
 
 ### `i18n`

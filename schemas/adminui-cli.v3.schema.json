@@ -88,7 +88,7 @@
         },
         "iconLibrary": {
           "type": "string",
-          "enum": ["@ant-design/icons","lucide-react"],
+          "enum": ["@ant-design/icons","lucide-react","@tabler/icons-react", "iconoir-react"],
           "default": "@ant-design/icons",
           "description": "Icon package name, such as @ant-design/icons."
         },

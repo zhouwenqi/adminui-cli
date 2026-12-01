@@ -280,7 +280,7 @@ If `brandInfo` is provided, both `name` and `title` are mandatory. The `logo` mu
 | Field | Type | Allowed Values ​​/ Default | Description |
 | - | - | - | - |
 | `packageManager` | `string` | `pnpm` (default), `npm`, `yarn`, `bun` | The package manager used for installing dependencies. |
-| `iconLibrary` | `string` | `@ant-design/icons` (default), `lucide-react` | The icon library used in the project. |
+| `iconLibrary` | `string` | `@ant-design/icons` (default), `lucide-react`, `@tabler/icons-react`, `iconoir-react` | The icon library used in the project. |
 | `settingsDrawer` | `boolean` | `false` | Whether to enable the layout settings drawer. |
 
 ### `i18n`
