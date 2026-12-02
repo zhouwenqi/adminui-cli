@@ -34,7 +34,7 @@ npx adminui-cli --help
 ## 命令概览
 
 ```bash
-adminui-cli \[options]
+adminui-cli [options]
 ```
 
 |参数|说明|
@@ -94,7 +94,7 @@ adminui-cli --template adminui-simple --project my-admin --no-install
     "settingsDrawer": false
   },
   "i18n": {
-    "locales": \[
+    "locales": [
       "en-US",
       "zh-CN"
     ],
@@ -109,7 +109,7 @@ adminui-cli --template adminui-simple --project my-admin --no-install
     "largeBrand": false,
     "asideMenuInline": true
   },
-  "menu": \[
+  "menu": [
     {
       "path": "/",
       "icon": "Gauge",
@@ -125,7 +125,7 @@ adminui-cli --template adminui-simple --project my-admin --no-install
         "en-US": "System",
         "zh-CN": "系统管理"
       },
-      "children": \[
+      "children": [
         {
           "path": "users",
           "icon": "UsersRound",
@@ -200,10 +200,10 @@ cat <<'JSON' | adminui-cli --new --stdin --dry-run --json
     "directory": "./my-admin"
   },
   "i18n": {
-    "locales": \["en-US", "zh-CN"],
+    "locales": ["en-US", "zh-CN"],
     "defaultLocale": "zh-CN"
   },
-  "menu": \[
+  "menu": [
     {
       "path": "/",
       "label": {
@@ -322,10 +322,12 @@ Schema 当前允许的语言代码：
 - 分隔菜单 `splitMenu` 为 `true` - 菜单会进行分隔显示在顶部和左侧都，1级菜单显示在 `layoutType` 指定的位置;
 - 主题皮肤 `skinName` 是 `parkWavesLight` 特点 - 明亮主题，整体色彩是紫色、彩带波纹背景；
 - 主题皮肤 `skinName` 是 `parkWavesDark` 特点 - 暗色主题，整体色彩是紫色、彩带波纹背景；
-- 主题皮肤 `skinName` 是 `parkWavesNone` 特点 - 暗色主题，整体色彩是黑色，仿shadcnui的sidebar布局；
-- 主题皮肤 `skinName` 是 `parkWavesSider` 特点 - 暗色主题，整体色彩是紫色、彩带波纹背景，仿shadcnui的sidebar布局；
+- 主题皮肤 `skinName` 是 `parkWavesNone` 特点 - 暗色主题，整体色彩是黑色，类似shadcnui的sidebar布局；
+- 主题皮肤 `skinName` 是 `parkWavesSider` 特点 - 暗色主题，整体色彩是紫色、彩带波纹背景，类似shadcnui的sidebar布局；
 - 主题皮肤 `skinName` 是 `blueSkyDark` 特点 - 暗色主题，整体色彩是蓝色、天空云层背景；
 - 主题皮肤 `skinName` 中 `blueSkyLight` 特点 - 明亮主题，整体色彩是蓝色、天空云层背景；
+- 主题皮肤 `skinName` 中 `redWavesLight` 特点 - 明亮主题，整体色彩是红色、雪花光波背景；
+- 主题皮肤 `skinName` 中 `greenWoodsLight` 特点 - 明亮主题，整体色彩是红色、雪花光波背景；
 
 ### `menu`
 

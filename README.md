@@ -90,7 +90,7 @@ For projects that include menus, internationalization (i18n), and layout options
         "settingsDrawer": false 
     }, 
     "i18n": { 
-        "locales": \[ 
+        "locales": [ 
             "en-US", 
             "zh-CN" 
         ], 
@@ -105,7 +105,7 @@ For projects that include menus, internationalization (i18n), and layout options
         "largeBrand": false, 
         "asideMenuInline": true 
     }, 
-    "menu": \[ 
+    "menu": [ 
         { 
             "path": "/", 
             "icon": "Gauge", 
@@ -121,7 +121,7 @@ For projects that include menus, internationalization (i18n), and layout options
                 "en-US": "System", 
                 "zh-CN": "系统管理" 
             }, 
-            "children": \[ 
+            "children": [ 
                 { 
                 "path": "users", 
                 "icon": "UsersRound", 
@@ -309,15 +309,17 @@ Language codes currently supported by the schema:
 |`asideMenuInline`|`boolean`|—|Whether side submenus should expand inline.| |
 
 Detailed explanation of layout parameters:
-- `layoutType` set to `leftMenu` — the main menu is positioned on the left.
-- `layoutType` set to `headMenu` — the main menu is positioned at the top.
-- `splitMenu` set to `true` — the menu is split between the top and the left side, with the top-level menu items displayed in the position specified by `layoutType`.
-- `skinName` set to `parkWavesLight` — a light theme featuring a purple color palette and a background with flowing, ribbon-like waves.
-- `skinName` set to `parkWavesDark` — a dark theme featuring a purple color palette and a background with flowing, ribbon-like waves.
-- `skinName` set to `parkWavesNone` — a dark theme with a black color palette, styled after the sidebar layout found in shadcn/ui.
-- `skinName` set to `parkWavesSider` — a dark theme featuring a purple color palette, a background with flowing, ribbon-like waves, and a sidebar layout styled after shadcn/ui.
-- `skinName` set to `blueSkyDark` — a dark theme featuring a blue color palette and a background with a sky and clouds.
-- `skinName` set to `blueSkyLight` — a light theme featuring a blue color palette and a background with a sky and clouds.
+- `layoutType` set to `leftMenu`: the main menu is positioned on the left.
+- `layoutType` set to `headMenu`: the main menu is positioned at the top.
+- `splitMenu` set to `true`: the menu is split between the top and the left side, with the top-level menu items displayed in the position specified by `layoutType`.
+- `skinName` set to `parkWavesLight`: a light theme featuring a purple color palette and a background with flowing, ribbon-like waves.
+- `skinName` set to `parkWavesDark`: a dark theme featuring a purple color palette and a background with flowing, ribbon-like waves.
+- `skinName` set to `parkWavesNone`: a dark theme with a black color palette, a sidebar layout similar to shadcn/ui.
+- `skinName` set to `parkWavesSider`: a dark theme featuring a purple color palette, a background with flowing, ribbon-like waves, a sidebar layout similar to shadcn/ui
+- `skinName` set to `blueSkyDark`: a dark theme featuring a blue color palette and a background with a sky and clouds.
+- `skinName` set to `blueSkyLight`: a light theme featuring a blue color palette and a background with a sky and clouds.
+- `skinName` set to `redWavesLight`: a light theme characterized by a red color palette and a background featuring light-effect "snowflakes" or "waves."
+- `skinName` set to `greenWoodsLight`: a light theme, featuring a deep green color palette, with moonlight and a stag.
 
 ### `menu`
 
