@@ -2,7 +2,7 @@
 
 `adminui-cli` 是面向 [`@adminui-dev/antd-layout`](https://www.npmjs.com/package/@adminui-dev/antd-layout) 的项目初始化与配置工具，同时提供适合 AI Agent / 大语言模型调用的结构化配置入口。
 
-它把项目创建、布局参数、菜单树、国际化和依赖安装等操作收敛到一份 JSON 配置中。AI 可以先生成配置，再通过文件或标准输入交给 CLI 执行；开发者也可以直接使用命令行参数完成常见操作。
+它把项目创建、布局参数、菜单树、国际化和依赖安装等操作收敛到一份 JSON 配置中。AI 可以先生成配置，再通过文件或标准输入交给 CLI 执行，也支持指定模版快速创建项目，同时可以在已创建好的项目中添加系统主题皮肤；开发者也可以直接使用命令行参数完成常见操作。
 
 * 布局组件文档：[https://adminui.dev](https://adminui.dev)
 * 配置 Schema：[`adminui-cli.v3.schema.json`](https://adminui.dev/schemas/adminui-cli.v3.schema.json)
@@ -18,6 +18,7 @@
 * 通过 `--file` 或 `--stdin` 接收配置，适合 AI Agent 自动化调用。
 * 支持预览执行、强制覆盖、跳过依赖安装和 JSON 格式输出。
 * 使用 JSON Schema Draft 2020-12 描述并校验配置结构。
+* 可向已创建好的项目添加系统主题皮肤。
 
 ## 安装
 

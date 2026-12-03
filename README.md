@@ -2,7 +2,7 @@
 
 `adminui-cli` is a project initialization and configuration tool designed for [`@adminui-dev/antd-layout`](https://www.npmjs.com/package/@adminui-dev/antd-layout). It provides a structured configuration interface optimized for use by AI agents and large language models (LLMs).
 
-The tool consolidates tasks—such as project creation, layout parameter definition, menu tree construction, internationalization (i18n) setup, and dependency installation—into a single JSON configuration file. AI agents can generate this configuration and pass it to the CLI via a file or standard input (stdin). Alternatively, developers can perform common operations directly using command-line arguments.
+It consolidates tasks—such as project creation, layout parameters, menu structures, internationalization, and dependency installation—into a single JSON configuration file. AI can generate this configuration, which is then passed to the CLI via a file or standard input for execution. The tool also supports rapid project creation using templates and allows for the addition of system themes to existing projects. Furthermore, developers can perform common operations directly via command-line arguments.
 
 * Layout component documentation: [https://adminui.dev](https://adminui.dev)
 * Configuration Schema: [`adminui-cli.v3.schema.json`](https://adminui.dev/schemas/adminui-cli.v3.schema.json)
@@ -18,6 +18,7 @@ The tool consolidates tasks—such as project creation, layout parameter definit
 * Accept configurations via `--file` or `--stdin`, facilitating automated execution by AI agents.
 * Supports features such as preview mode, forced overwriting, skipping dependency installation, and JSON-formatted output.
 * Uses JSON Schema (Draft 2020-12) to define and validate the configuration structure. ## Installation
+* You can add system theme skins to projects that have already been created.
 
 ```bash
 npm install -g adminui-cli

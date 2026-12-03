@@ -1,7 +1,7 @@
 export type PackageManager = 'pnpm' | 'npm' | 'yarn' | 'bun' | 'npx';
 export type IconLibrary = '@ant-design/icons' | 'lucide-react' | '@tabler/icons-react' | 'iconoir-react';
 export type TemplateType = 'config-locale' | 'config-simple';
-export const SKIN_NAMES = ['parkWavesLight', 'parkWavesDark', 'parkWavesNone', 'parkWavesSider', 'blueSkyDark', 'blueSkyLight'] as const;
+export const SKIN_NAMES = ['parkWavesLight', 'parkWavesDark', 'parkWavesNone', 'parkWavesSider', 'blueSkyDark', 'blueSkyLight','redWavesLight','greenWoodsLight'] as const;
 export type SkinName = (typeof SKIN_NAMES)[number]
 
 export interface RawMenuNode {

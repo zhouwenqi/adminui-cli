@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CliError = exports.SKIN_NAMES = void 0;
-exports.SKIN_NAMES = ['parkWavesLight', 'parkWavesDark', 'parkWavesNone', 'parkWavesSider', 'blueSkyDark', 'blueSkyLight'];
+exports.SKIN_NAMES = ['parkWavesLight', 'parkWavesDark', 'parkWavesNone', 'parkWavesSider', 'blueSkyDark', 'blueSkyLight', 'redWavesLight', 'greenWoodsLight'];
 class CliError extends Error {
     constructor(code, message, options) {
         super(message);

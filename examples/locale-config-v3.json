@@ -1,6 +1,6 @@
 {
-  "$schema": "https://adminui.dev/schemas/adminui-cli.v2.schema.json",
-  "configVersion": 2,
+  "$schema": "https://adminui.dev/schemas/adminui-cli.v3.schema.json",
+  "configVersion": 3,
   "project": {
     "name": "my-app",
     "directory": "./my-app"
