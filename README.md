@@ -313,14 +313,20 @@ Detailed explanation of layout parameters:
 - `layoutType` set to `leftMenu`: the main menu is positioned on the left.
 - `layoutType` set to `headMenu`: the main menu is positioned at the top.
 - `splitMenu` set to `true`: the menu is split between the top and the left side, with the top-level menu items displayed in the position specified by `layoutType`.
-- `skinName` set to `parkWavesLight`: a light theme featuring a purple color palette and a background with flowing, ribbon-like waves.
-- `skinName` set to `parkWavesDark`: a dark theme featuring a purple color palette and a background with flowing, ribbon-like waves.
-- `skinName` set to `parkWavesNone`: a dark theme with a black color palette, a sidebar layout similar to shadcn/ui.
-- `skinName` set to `parkWavesSider`: a dark theme featuring a purple color palette, a background with flowing, ribbon-like waves, a sidebar layout similar to shadcn/ui
-- `skinName` set to `blueSkyDark`: a dark theme featuring a blue color palette and a background with a sky and clouds.
-- `skinName` set to `blueSkyLight`: a light theme featuring a blue color palette and a background with a sky and clouds.
-- `skinName` set to `redWavesLight`: a light theme characterized by a red color palette and a background featuring light-effect "snowflakes" or "waves."
-- `skinName` set to `greenWoodsLight`: a light theme, featuring a deep green color palette, with moonlight and a stag.
+
+Available Skins
+- `parkWavesLight` - Light theme, featuring a purple color palette and a background of flowing, ribbon-like waves;
+- `parkWavesDark` - Dark theme, featuring a purple color palette and a background of flowing, ribbon-like waves;
+- `parkWavesNone` - Dark theme, featuring a black color palette and a sidebar layout;
+- `parkWavesSider` - Dark theme, featuring a purple color palette, a background of flowing, ribbon-like waves, and a sidebar layout;
+- `blueSkyDark` - Dark theme, featuring a blue color palette and a background of clouds in the sky;
+- `blueSkyLight` - Light theme, featuring a blue color palette and a background of clouds in the sky;
+- `redWavesLight` - Light theme, featuring a red color palette and a background of snowflake-patterned light waves;
+- `greenWoodsLight` - Light theme, featuring a deep green color palette, with moonlight and a stag;
+- `pinkBlossomLight`  - Light theme, minimalist style with pink blossoms;
+- `pinkRomance`  - Light theme, featuring a pink, romantic, glass-like aesthetic;
+- `springVitality`  - Light theme, inspired by the vibrancy of spring;
+- `vintageBrown` - Light theme, featuring a vintage, brown-toned, glass-like aesthetic;
 
 ### `menu`
 

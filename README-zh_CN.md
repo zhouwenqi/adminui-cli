@@ -321,14 +321,20 @@ Schema 当前允许的语言代码：
 - 布局类型 `layoutType` 为 `leftMenu` - 主菜单在左侧；
 - 布局类型 `layoutType` 为 `headMenu` - 主菜单在顶部；
 - 分隔菜单 `splitMenu` 为 `true` - 菜单会进行分隔显示在顶部和左侧都，1级菜单显示在 `layoutType` 指定的位置;
-- 主题皮肤 `skinName` 是 `parkWavesLight` 特点 - 明亮主题，整体色彩是紫色、彩带波纹背景；
-- 主题皮肤 `skinName` 是 `parkWavesDark` 特点 - 暗色主题，整体色彩是紫色、彩带波纹背景；
-- 主题皮肤 `skinName` 是 `parkWavesNone` 特点 - 暗色主题，整体色彩是黑色，类似shadcnui的sidebar布局；
-- 主题皮肤 `skinName` 是 `parkWavesSider` 特点 - 暗色主题，整体色彩是紫色、彩带波纹背景，类似shadcnui的sidebar布局；
-- 主题皮肤 `skinName` 是 `blueSkyDark` 特点 - 暗色主题，整体色彩是蓝色、天空云层背景；
-- 主题皮肤 `skinName` 中 `blueSkyLight` 特点 - 明亮主题，整体色彩是蓝色、天空云层背景；
-- 主题皮肤 `skinName` 中 `redWavesLight` 特点 - 明亮主题，整体色彩是红色、雪花光波背景；
-- 主题皮肤 `skinName` 中 `greenWoodsLight` 特点 - 明亮主题，整体色彩是红色、雪花光波背景；
+
+系统皮肤列表：
+- `parkWavesLight` - 明亮主题，整体色彩是紫色、彩带波纹背景；
+- `parkWavesDark` - 暗色主题，整体色彩是紫色、彩带波纹背景；
+- `parkWavesNone` - 暗色主题，整体色彩是黑色，sidebar布局；
+- `parkWavesSider` - 暗色主题，整体色彩是紫色、彩带波纹背景，sidebar布局；
+- `blueSkyDark`  - 暗色主题，整体色彩是蓝色、天空云层背景；
+- `blueSkyLight`  - 明亮主题，整体色彩是蓝色、天空云层背景；
+- `redWavesLight`  - 明亮主题，整体色彩是红色、雪花光波背景；
+- `greenWoodsLight` - 明亮主题，整体色彩是深绿色、有月光和雄鹿；
+- `pinkBlossomLight`  - 明亮主题，粉色花朵简约风格；
+- `pinkRomance`  - 明亮主题，粉色浪费玻璃质量效果；
+- `springVitality`  - 明亮主题，绿色春天主题；
+- `vintageBrown` - 明亮主题，复古棕色玻璃质量效果；
 
 ### `menu`
 
