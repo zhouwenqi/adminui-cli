@@ -333,8 +333,9 @@ Schema 当前允许的语言代码：
 - `greenWoodsLight` - 明亮主题，整体色彩是深绿色、有月光和雄鹿；
 - `pinkBlossomLight`  - 明亮主题，粉色花朵简约风格；
 - `pinkRomance`  - 明亮主题，粉色浪费玻璃质量效果；
-- `springVitality`  - 明亮主题，绿色春天主题；
-- `vintageBrown` - 明亮主题，复古棕色玻璃质量效果；
+- `coolSummer` — 浅色主题，呈现清爽的蔚蓝泻湖涟漪、帆船、海洋珊瑚与冰晶元素；
+- `autumnMaple` — 浅色主题，呈现秋日枫叶、金黄银杏、麦穗与橡果元素；
+- `winterFrost` — 浅色主题，呈现北极雪花、高山雪峰与挂满冰霜的松树元素；
 
 ### `menu`
 

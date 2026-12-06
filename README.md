@@ -325,8 +325,11 @@ Available Skins
 - `greenWoodsLight` - Light theme, featuring a deep green color palette, with moonlight and a stag;
 - `pinkBlossomLight`  - Light theme, minimalist style with pink blossoms;
 - `pinkRomance`  - Light theme, featuring a pink, romantic, glass-like aesthetic;
-- `springVitality`  - Light theme, inspired by the vibrancy of spring;
 - `vintageBrown` - Light theme, featuring a vintage, brown-toned, glass-like aesthetic;
+- `springVitality`  - Light theme, inspired by the vibrancy of spring;
+- `coolSummer`  - Light theme, Refreshing sky-blue lagoon ripples, sailboat, sea coral & ice-crystal theme;
+- `autumnMaple`  - Light theme, Crisp autumn maple leaves, golden ginkgo, wheat & acorns theme;
+- `winterFrost`  - Light theme, Crisp arctic snowflakes, alpine snow-capped peaks & frosted pine theme;
 
 ### `menu`
 

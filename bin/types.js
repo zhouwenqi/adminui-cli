@@ -13,7 +13,10 @@ exports.SKIN_NAMES = [
     'pinkBlossomLight',
     'pinkRomance',
     'springVitality',
-    'vintageBrown'
+    'vintageBrown',
+    'coolSummer',
+    'autumnMaple',
+    'winterFrost'
 ];
 class CliError extends Error {
     constructor(code, message, options) {
