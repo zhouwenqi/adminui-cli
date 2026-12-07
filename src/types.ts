@@ -16,7 +16,10 @@ export const SKIN_NAMES = [
     'vintageBrown',
     'coolSummer',
     'autumnMaple',
-    'winterFrost'
+    'winterFrost',
+    'smokyPurple',
+    'crimsonOrbit',
+    'midnightOwl',
 ] as const;
 export type SkinName = (typeof SKIN_NAMES)[number]
 

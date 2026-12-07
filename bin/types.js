@@ -16,7 +16,10 @@ exports.SKIN_NAMES = [
     'vintageBrown',
     'coolSummer',
     'autumnMaple',
-    'winterFrost'
+    'winterFrost',
+    'smokyPurple',
+    'crimsonOrbit',
+    'midnightOwl',
 ];
 class CliError extends Error {
     constructor(code, message, options) {
