@@ -1,6 +1,6 @@
 {
   "name": "adminui-cli",
-  "version": "1.5.6",
+  "version": "1.5.7",
   "description": "`adminui-cli` is a project initialization and configuration tool designed for [`@adminui-dev/antd-layout`](https://www.npmjs.com/package/@adminui-dev/antd-layout). It provides a structured configuration interface suitable for use by AI agents and large language models (LLMs).",
   "keywords": [
     "adminui",
@@ -38,7 +38,7 @@
     "type": "git",
     "url": "git+https://github.com/zhouwenqi/adminui-cli.git"
   },
-  "homepage": "https://demo.adminui.dev",
+  "homepage": "https://adminui.dev",
   "author": "zhouwenqi",
   "type": "commonjs",
   "main": "cli.js",
