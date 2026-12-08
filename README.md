@@ -436,7 +436,7 @@ Recommended division of responsibilities:
 
 * **Model / Agent**: Understands user requirements and generates the project configuration in JSON format.
 * **JSON Schema**: Defines constraints for configuration fields, types, enumerated values, and the recursive menu structure.
-* **AdminUI CLI**: Validates input and performs project creation or addition operations.
+* **adminui-cli**: Validates input and performs project creation or addition operations.
 * **`@adminui-dev/antd-layout`**: Provides the layout components required for the project to run.
 
 Using the `--stdin` flag is recommended, as it allows an Agent to pass the generated JSON directly to the CLI. Use the `--file` flag when you need to persist the configuration, allow for human review, or facilitate repeated executions.
