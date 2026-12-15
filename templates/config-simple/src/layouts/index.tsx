@@ -4,16 +4,15 @@ import { AntdLayout } from "@adminui-dev/antd-layout"
 import { menuData } from "./menuData"
 import { layoutConfig } from "./layout.config"
 
-
 /**
  * =========
  *  layout
  * =========
  * The most essential component
- * 
- * @returns 
+ *
+ * @returns
  */
-export default function(){ 
+export default function layout(){
     return(
         <>
             <AntdLayout layoutConfig={layoutConfig} menuData={menuData}>

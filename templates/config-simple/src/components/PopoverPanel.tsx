@@ -9,7 +9,7 @@ const boxStyles:React.CSSProperties = {
     flexFlow:"column",
     justifyContent:"flex-start",
     alignItems:"flex-start",
-    maxWidth:"300px",
+    maxWidth:"300px",    
     minWidth:"180px"
 }
 const titleStyles:React.CSSProperties = {
@@ -25,7 +25,7 @@ const titleText:React.CSSProperties ={
     display:"flex",
     flexFlow:"column",
     justifyContent:"flex-start",
-    lineHeight:"1rem",
+    lineHeight:"1rem",    
     whiteSpace:"nowrap",
     textOverflow:"ellipsis",
     width:"100%",
@@ -42,7 +42,7 @@ interface BrandTeam {
     name:string,
     logo:string | React.ReactNode,
 }
-const brandTeams:BrandTeam[] = [
+const brandTeams:BrandTeam[] = [    
     {id:1,name:"AIM-120",logo:"https://api.dicebear.com/9.x/bottts-neutral/svg?seed=AIM-120"},
     {id:2,name:"AGM-86A",logo:"https://api.dicebear.com/9.x/bottts-neutral/svg?seed=AGM-86A"},
     {id:3,name:"Adminui.dev",logo:"/vite.svg"},
@@ -52,7 +52,7 @@ const brandTeams:BrandTeam[] = [
 /**
  * Personal Profile Pop up demo
  * @author zhouwenqi
- * @returns
+ * @returns 
  */
 function UserPopoverPanel(){
     const {token} = useToken()
@@ -82,12 +82,12 @@ function UserPopoverPanel(){
     let faceElement:React.ReactNode = <></>
 
     if(userInfo?.avatar){
-        if(typeof userInfo.avatar == "string"){
+        if(typeof userInfo.avatar == "string"){            
             faceElement = <LazyAvatar shape="square" size={32} src={userInfo.avatar} alt={userInfo.uid} />
         }else{
             faceElement = userInfo.avatar
         }
-    }
+    } 
 
     const onClickHandler=()=>{
         close!()
@@ -100,19 +100,19 @@ function UserPopoverPanel(){
                 <div style={titleText}>
                     <span style={s1Style}>{userInfo.uid}</span>
                     <span style={s2Style} >{userInfo.title}</span>
-                </div>
+                </div>                
             </div>
             <Divider style={{marginTop:"12px",marginBottom:"4px"}} />
-
-            <Button onClick={onClickHandler} type="text" block icon={<UserOutlined />} styles={{root:btnRootStyle}}>Profile</Button>
-            <Button onClick={onClickHandler} type="text" block icon={<AlertOutlined />} styles={{root:btnRootStyle}}>Notice</Button>
+            
+            <Button onClick={onClickHandler} type="text" block icon={<UserOutlined />} styles={{root:btnRootStyle}}>Profile</Button>            
+            <Button onClick={onClickHandler} type="text" block icon={<AlertOutlined />} styles={{root:btnRootStyle}}>Notice</Button>         
             <Button onClick={onClickHandler} type="text" block icon={<GroupOutlined />} styles={{root:btnRootStyle}}>Account</Button>
-            <Button onClick={onClickHandler} type="text" block icon={<ClearOutlined />} styles={{root:btnRootStyle}}><div style={{display:"flex",width:"100%",justifyContent:"space-between",alignItems:"center"}}>Cache clean<Tag color="warning" icon={<ExclamationCircleOutlined />}>2.8G</Tag></div></Button>
+            <Button onClick={onClickHandler} type="text" block icon={<ClearOutlined />} styles={{root:btnRootStyle}}><div style={{display:"flex",width:"100%",justifyContent:"space-between",alignItems:"center"}}>Cache clean<Tag color="warning" icon={<ExclamationCircleOutlined />}>2.8G</Tag></div></Button>            
             <Divider style={{marginTop:"4px",marginBottom:"4px"}} />
             <Space style={{marginBottom:"0px"}} separator={<Divider orientation="vertical" />}>
                 <Button onClick={onClickHandler} type="text" block icon={<ThunderboltOutlined />} styles={{root:btnRootStyle}}>Upgrade pro</Button>
                 <Button onClick={onClickHandler} type="text" block icon={<LogoutOutlined />} styles={{root:btnRootStyle}}>Logout</Button>
-            </Space>
+            </Space>                      
         </div>
     )
 }
@@ -127,7 +127,7 @@ const btnContentStyle:React.CSSProperties = {
 }
 /**
  * Brand logo Pop up demo
- * @returns
+ * @returns 
  */
 function BrandPopoverPanel(){
     const { close } = useBrandPopover()
@@ -138,10 +138,10 @@ function BrandPopoverPanel(){
     return(
         <div style={boxStyles}>
             <h4 style={{margin:"0px"}}>Teams</h4>
-            <Divider style={{marginTop:"10px",marginBottom:"4px"}} />
-            {items}
+            <Divider style={{marginTop:"10px",marginBottom:"4px"}} />     
+            {items}         
             <Divider style={{marginTop:"4px",marginBottom:"4px"}} />
-            <Button onClick={()=>{close!()}} type="text" block icon={<PlusOutlined />} styles={{root:btnRootStyle}}>Create team</Button>
+            <Button onClick={()=>{close!()}} type="text" block icon={<PlusOutlined />} styles={{root:btnRootStyle}}>Create team</Button>                    
         </div>
     )
 }

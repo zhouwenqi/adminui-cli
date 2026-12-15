@@ -1,14 +1,10 @@
 import { LazyPage } from "@adminui-dev/antd-layout"
-import { createBrowserRouter,redirect } from "react-router-dom"
+import { createBrowserRouter,redirect } from "react-router"
 
 const DashboardLayout = LazyPage(()=>import("@/layouts"))
 const LoginPage = LazyPage(()=>import("@/pages/login"))
-const ConfigPage = LazyPage(()=>import("@/pages/system/config"))
-const LogsPage = LazyPage(()=>import("@/pages/system/logs"))
-const OrderPage = LazyPage(()=>import("@/pages/transaction/order"))
-const ProductPage = LazyPage(()=>import("@/pages/transaction/product"))
 const WelcomePage = LazyPage(()=>import("@/pages/welcome"))
-
+const NotFound = LazyPage(()=>import("@/pages/404"))
 /**
  * global router data
  * standard react-router solution
@@ -19,19 +15,10 @@ const routers = createBrowserRouter(
     [
        {path:"/",Component:DashboardLayout, children:[
         {index:true,loader:()=>redirect("/welcome")},
-        {path:"welcome",Component:WelcomePage},
-        {path:"system",children:[
-            {index:true,loader:()=>redirect("/system/config")},
-            {path:"config",Component:ConfigPage},
-            {path:"logs",Component:LogsPage}
-        ]},
-        {path:"transaction",children:[
-            {index:true,loader:()=>redirect("/transaction/order")},
-            {path:"order",Component:OrderPage},
-            {path:"product",Component:ProductPage}
-        ]}
+        {path:"welcome",Component:WelcomePage},        
        ]},
-       { path:"/login",Component:LoginPage }
+       { path:"/login",Component:LoginPage },
+       { path:"*",Component:NotFound }
     ]
 )
 

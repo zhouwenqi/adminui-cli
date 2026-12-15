@@ -21,7 +21,7 @@ function LanguageButton(){
     }
 
     // language list
-    let buttons:React.ReactNode[] =[]
+    const buttons:React.ReactNode[] =[]
     let currentLanguage = languages[0]
     languages.forEach((item,index)=>{
         let btnStyle:React.CSSProperties = {

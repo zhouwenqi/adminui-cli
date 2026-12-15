@@ -3,7 +3,7 @@
   "configVersion": 3,
   "project": {
     "name": "my-app",
-    "directory": "./my-app"
+    "directory": "../my-app"
   },
   "toolchain": {
     "packageManager": "pnpm",

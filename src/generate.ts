@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import {
   RawMenuNode,
   CliConfig,
@@ -9,6 +10,7 @@ import {
   CliError
 } from './types';
 import { toCliError } from './common'
+import def from 'ajv/dist/vocabularies/discriminator';
 
 
 const ICON_PLACEHOLDER_RE = /"__ADMINUI_ICON_START__(.+?)__ADMINUI_ICON_END__"/g;
@@ -354,7 +356,7 @@ export async function generateRoutesAndPages(options: RoutePageGenOptions): Prom
       const pageContent = `import { Container } from "@adminui-dev/antd-layout";
 export default function Page() {
     return (
-      <Container mode="box">
+      <Container mode="panel">
         <div>${entry.headingText}</div>
       </Container>
     );
@@ -373,7 +375,7 @@ export default function Page() {
 
     const routesFileContent = [
       `import { LazyPage } from "@adminui-dev/antd-layout";`,
-      `import { createBrowserRouter, redirect } from "react-router-dom";`,
+      `import { createBrowserRouter, redirect } from "react-router";`,
       ``,
       ...uniqueDeclarations,
       ``,
@@ -402,18 +404,84 @@ export default function Page() {
   }
 }
 
-async function unlinkIfExists(filePath: string): Promise<void> {
-  try {
-    await fs.unlink(filePath);
-  } catch (err) {
-    if ((err as NodeJS.ErrnoException)?.code !== 'ENOENT') {
-      throw toCliError(
-        'LAYOUT_GENERATE_FAILED',
-        `Failed to generate layout files in "${filePath}"`,
-        err
+
+interface IconItem {
+  library: IconLibrary;
+  names: string[];
+}
+
+function libraryToString(lib: unknown): string {
+  if (typeof lib === 'string') return lib;
+  if (typeof lib === 'number') return String(lib);
+  if (lib && typeof lib === 'object' && 'name' in lib) {
+    return String((lib as { name: unknown }).name);
+  }
+  return String(lib);
+}
+
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildSizeAttr(sizes?: number[]): string | null {
+  if (!sizes || sizes.length === 0) return null;
+  if (sizes.length === 1) return `size={${sizes[0]}}`;
+  // 长度 >= 2 按 width/height 取前两个
+  return `width={${sizes[0]}} height={${sizes[1]}}`;
+}
+
+export function replaceIconItemInFile(
+  filePath: string,
+  a: IconItem,
+  b: IconItem,
+  sizes?: number[]
+): void {
+  if (!existsSync(filePath)) {
+    throw new Error(`文件不存在: ${filePath}`);
+  }
+
+  let content = readFileSync(filePath, 'utf-8');
+
+  // 1. library 直接替换
+  const aLib = libraryToString(a.library);
+  const bLib = libraryToString(b.library);
+  if (aLib) {
+    content = content.replace(new RegExp(escapeRegExp(aLib), 'g'), bLib);
+  }
+
+  const sizeAttr = buildSizeAttr(sizes);
+
+  a.names.forEach((item, index) => {
+    const newItem = b.names[index] ?? item;
+    const escItem = escapeRegExp(item);
+
+    if (sizeAttr) {
+      // 有尺寸属性：整个标签强换成 <NewItem ...尺寸属性... />
+      const tagReg = new RegExp(
+        `<${escItem}(?=[\\s/>])(?:[^>]*?)(?:\\/>|>[\\s\\S]*?<\\/${escItem}>|>)`,
+        'g'
+      );
+      content = content.replace(tagReg, `<${newItem} ${sizeAttr} />`);
+    } else {
+      // 没有尺寸：只换标签名，属性原样保留
+      content = content.replace(
+        new RegExp(`<(${escItem})(?=[\\s/>])`, 'g'),
+        `<${newItem}`
+      );
+      content = content.replace(
+        new RegExp(`<\\/${escItem}>`, 'g'),
+        `</${newItem}>`
       );
     }
-  }
+
+    // 非标签出现：后跟 , } 或空白
+    content = content.replace(
+      new RegExp(`${escItem}(?=[,}\\s])`, 'g'),
+      newItem
+    );
+  });
+  writeFileSync(filePath, content, 'utf-8');
+  
 }
 
 /**
@@ -430,27 +498,53 @@ export async function replaceComponentsFile(
   const fileDir = path.join(rootDir, 'src/components');
 
   try {
-    if (library === 'lucide-react') {
-      if (templateType === 'config-locale') {
-        await fs.rename(
-          path.join(fileDir, 'LanguageButton-lucide.tsx'),
-          path.join(fileDir, 'LanguageButton.tsx')
-        );
+
+    const AntdIconMap:IconItem = {
+      library: '@ant-design/icons',
+      names:['UserOutlined', 'AlertOutlined', 'GroupOutlined','ClearOutlined','ExclamationCircleOutlined','ThunderboltOutlined','LogoutOutlined','CheckOutlined','PlusOutlined','SunOutlined','MoonOutlined','LaptopOutlined','TranslationOutlined']
+    }
+    const LucideIconMap:IconItem = {
+      library: 'lucide-react',
+      names:['ContactRound','Siren','CircleUserRound','BrushCleaning','CircleAlert','Crown','LogOut','Check','Plus','Sun','Moon','SunMoon','Languages'],      
+    }
+    
+    const TablerIconMap:IconItem = {
+      library: '@tabler/icons-react',
+      names:['IconUser', 'IconUrgent', 'IconBotId','IconEraser','IconInfoCircle','IconBolt','IconLogout','IconCheck','IconPlus','IconSun','IconMoon','IconSunMoon','IconLanguage']
+    }
+
+    const IconoirIconMap:IconItem = {
+      library: 'iconoir-react',
+      names:['User', 'WateringSoil', 'UserScan','Erase','ChatBubbleWarning','Flash','LogOut','Check','Plus','SunLight','HalfMoon','MoonSat','Translate']
+    }
+
+
+    
+
+    if (library !== '@ant-design/icons') {  
+      let targetIconMap = LucideIconMap 
+      let sizes = [[14],[16]]
+      switch(library){
+        case "@tabler/icons-react":
+          sizes = [[16],[18]]
+          targetIconMap = TablerIconMap
+          break
+        case "iconoir-react":
+          sizes = [[16,16],[16,16]]
+          targetIconMap = IconoirIconMap
+          break
+        default:
+          sizes = [[14],[16]]
+          targetIconMap = LucideIconMap 
+          break
+
       }
-      await fs.rename(
-        path.join(fileDir, 'PopoverPanel-lucide.tsx'),
-        path.join(fileDir, 'PopoverPanel.tsx')
-      );
-      await fs.rename(
-        path.join(fileDir, 'ThemeButton-lucide.tsx'),
-        path.join(fileDir, 'ThemeButton.tsx')
-      );
-    } else {
-      if (templateType === 'config-locale') {
-        await unlinkIfExists(path.join(fileDir, 'LanguageButton-lucide.tsx'));
-      }
-      await unlinkIfExists(path.join(fileDir, 'PopoverPanel-lucide.tsx'));
-      await unlinkIfExists(path.join(fileDir, 'ThemeButton-lucide.tsx'));
+      if(templateType === 'config-locale'){
+        await replaceIconItemInFile(path.join(fileDir, 'LanguageButton.tsx'),AntdIconMap,targetIconMap,sizes[1]);
+      }       
+      await replaceIconItemInFile(path.join(fileDir, 'PopoverPanel.tsx'),AntdIconMap,targetIconMap,sizes[0]);
+      await replaceIconItemInFile(path.join(fileDir, 'ThemeButton.tsx'),AntdIconMap,targetIconMap,sizes[1]);
+      
     }
   } catch (err) {
     throw toCliError(

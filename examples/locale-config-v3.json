@@ -3,7 +3,7 @@
   "configVersion": 3,
   "project": {
     "name": "my-app",
-    "directory": "./my-app"
+    "directory": "../my-app"
   },
   "toolchain": {
     "packageManager": "pnpm",
@@ -15,7 +15,7 @@
     "splitMenu": false
   },
   "i18n": {
-    "locales": ["en-US", "zh-CN"],
+    "locales": ["en-US", "zh-CN", "ja-JP"],
     "defaultLocale": "zh-CN"
   },
   "menu": [
@@ -24,7 +24,8 @@
       "icon": "HomeOutlined",
       "label": {
         "zh-CN": "仪表盘",
-        "en-US": "Dashboard"
+        "en-US": "Dashboard",
+        "ja-JP": "ダッシュボード"
       },
       "children": [
         {
@@ -32,7 +33,8 @@
           "icon": "SmileOutlined",
           "label": {
             "zh-CN": "欢迎页",
-            "en-US": "Welcome"
+            "en-US": "Welcome",
+            "ja-JP": "ようこそ"
           }
         },
         {
@@ -40,7 +42,8 @@
           "icon":"BlockOutlined",
           "label":{
             "zh-CN": "业务管理",
-            "en-US": "Transaction"
+            "en-US": "Transaction",
+            "ja-JP": "業務管理"
           },
           "children": [
             {
@@ -48,15 +51,17 @@
               "icon":"CarryOutOutlined",
               "label":{
                 "zh-CN": "订单管理",
-                "en-US": "Order"
+                "en-US": "Order",
+                "ja-JP": "注文管理"
               }
             },
             {
               "path":"product",
               "icon":"ProductOutlined",
               "label":{
-                "zh-CN": "商品管理",
-                "en-US": "Product"
+                "zh-CN": "产品管理",
+                "en-US": "Product",
+                "ja-JP": "製品管理"
               }
             }
           ]
@@ -66,7 +71,8 @@
           "icon": "DesktopOutlined",
           "label": {
             "zh-CN": "系统设置",
-            "en-US": "System"
+            "en-US": "System",
+            "ja-JP": "システム設定"
           },
           "children": [
             {
@@ -74,7 +80,8 @@
               "icon": "SettingOutlined",
               "label": {
                 "zh-CN": "参数设置",
-                "en-US": "Setting"
+                "en-US": "Setting",
+                "ja-JP": "パラメータ設定"
               }
             },
             {
@@ -82,7 +89,8 @@
               "icon": "CodeOutlined",
               "label": {
                 "zh-CN": "系统日志",
-                "en-US": "Logs"
+                "en-US": "Logs",
+                "ja-JP": "システムログ"
               }
             }
           ]

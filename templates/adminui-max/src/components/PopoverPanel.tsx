@@ -162,7 +162,7 @@ function BrandPopoverPanel(){
         {id:4,name:"M1928",logo:"https://api.dicebear.com/9.x/bottts-neutral/svg?seed=M1928"},
         {id:5,name:"Persuader",logo:"https://api.dicebear.com/9.x/bottts-neutral/svg?seed=Persuader"},
     ]
-    let items:React.ReactNode[]=[]    
+    const items:React.ReactNode[]=[]    
     brandTeams.forEach((item,index)=>{
         items.push(<BrandItem team={item} key={index} selected={item.id == 3} />)
     })

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://adminui.dev/schemas/adminui-cli.v3.schema.json",
+  "configVersion": 3,
+  "project": {
+    "name": "my-app",
+    "directory": "../my-app"
+  },
+  "toolchain": {
+    "packageManager": "pnpm",
+    "iconLibrary": "@tabler/icons-react"
+  },
+  "layout": {
+    "theme": "light",
+    "layoutType": "leftMenu",
+    "splitMenu": false
+  },
+  "i18n": {
+    "locales": ["en-US", "zh-CN", "ja-JP"],
+    "defaultLocale": "zh-CN"
+  },
+  "menu": [
+    {
+      "path": "/",
+      "icon": "IconDashboard",
+      "label": {
+        "zh-CN": "仪表盘",
+        "en-US": "Dashboard",
+        "ja-JP": "ダッシュボード"
+      },
+      "children": [
+        {
+          "path": "welcome",
+          "icon": "IconMoodSmile",
+          "label": {
+            "zh-CN": "欢迎页",
+            "en-US": "Welcome",
+            "ja-JP": "ようこそ"
+          }
+        },
+        {
+          "path":"transaction",
+          "icon":"IconBrandMailgun",
+          "label":{
+            "zh-CN": "业务管理",
+            "en-US": "Transaction",
+            "ja-JP": "業務管理"
+          },
+          "children": [
+            {
+              "path":"order",
+              "icon":"IconTruckDelivery",
+              "label":{
+                "zh-CN": "订单管理",
+                "en-US": "Order",
+                "ja-JP": "注文管理"
+              }
+            },
+            {
+              "path":"product",
+              "icon":"IconBrandAirtable",
+              "label":{
+                "zh-CN": "产品管理",
+                "en-US": "Product",
+                "ja-JP": "製品管理"
+              }
+            }
+          ]
+        },
+        {
+          "path": "system",
+          "icon": "IconDeviceDesktop",
+          "label": {
+            "zh-CN": "系统设置",
+            "en-US": "System",
+            "ja-JP": "システム設定"
+          },
+          "children": [
+            {
+              "path": "setting",
+              "icon": "IconSettings",
+              "label": {
+                "zh-CN": "参数设置",
+                "en-US": "Setting",
+                "ja-JP": "パラメータ設定"
+              }
+            },
+            {
+              "path": "logs",
+              "icon": "IconBrandBlogger",
+              "label": {
+                "zh-CN": "系统日志",
+                "en-US": "Logs",
+                "ja-JP": "システムログ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

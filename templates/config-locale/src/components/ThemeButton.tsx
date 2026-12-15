@@ -34,7 +34,7 @@ function ThemeButton(){
         { value: 'system', icon:<LaptopOutlined />,label:intl.formatMessage({id:"setting.theme.system"})}
     ]
 
-    let buttons:React.ReactNode[]=[]
+    const buttons:React.ReactNode[]=[]
     let currentTheme = themeOptions[0]
     themeOptions.forEach((item,index)=>{
         let btnStyle:React.CSSProperties = {
