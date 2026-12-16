@@ -458,6 +458,7 @@ The Agent should then evaluate the structured output from the CLI to determine w
 
 * [AdminUI Official Website](https://adminui.dev)
 * [@adminui-dev/antd-layout](https://www.npmjs.com/package/@adminui-dev/antd-layout)
+* [@adminui-dev/antd-router](https://github.com/zhouwenqi/adminui-antd-router)
 * [adminui-cli (npm)](https://www.npmjs.com/package/adminui-cli)
 * [Configuration Schema v3](https://adminui.dev/schemas/adminui-cli.v3.schema.json)
 

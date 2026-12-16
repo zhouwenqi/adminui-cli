@@ -466,6 +466,7 @@ adminui-cli --new --stdin --dry-run --json
 
 * [AdminUI 官方网站](https://adminui.dev)
 * [@adminui-dev/antd-layout](https://www.npmjs.com/package/@adminui-dev/antd-layout)
+* [@adminui-dev/antd-router](https://github.com/zhouwenqi/adminui-antd-router)
 * [adminui-cli npm](https://www.npmjs.com/package/adminui-cli)
 * [配置 Schema v3](https://adminui.dev/schemas/adminui-cli.v3.schema.json)
 

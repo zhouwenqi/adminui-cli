@@ -122,7 +122,7 @@ async function runCommand(opts, command) {
         return;
     }
     if (command === 'template') {
-        const TEMPLATE_NAMES = ['adminui-max', 'adminui-simple'];
+        const TEMPLATE_NAMES = ['adminui-max', 'adminui-simple', 'adminui-router'];
         if (!opts.project) {
             throw new types_1.CliError('MISSING_PROJECT_NAME', '--template requires --project <name>.');
         }
