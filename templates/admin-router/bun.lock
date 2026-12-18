@@ -5,7 +5,7 @@
     "": {
       "name": "adminui-router",
       "dependencies": {
-        "@adminui-dev/antd-layout": "^2.0.3",
+        "@adminui-dev/antd-layout": "^2.0.4",
         "@adminui-dev/antd-router": "^0.2.0",
         "@ant-design/colors": "^7.2.1",
         "@ant-design/icons": "^6.1.0",
@@ -34,7 +34,7 @@
     },
   },
   "packages": {
-    "@adminui-dev/antd-layout": ["@adminui-dev/antd-layout@2.0.3", "", { "dependencies": { "@adminui-dev/layout": "1.4.3", "tslib": "^2.6.0" }, "peerDependencies": { "@ant-design/colors": ">=7.2.1", "antd": ">=6.1.1", "nprogress": ">=0.2.0", "react": ">=19.2.0", "react-dom": ">=19.2.0", "react-intl": ">=8.0.4", "react-router": ">=7.11.0" } }, "sha512-oBxfNZ/zASWogCfu0vVUaYYGOX9HcDgwCMNlm+gADf/6d4Pkl2GlI8FA+LquBwqehL+shCyHDRsoV40f77FhrA=="],
+    "@adminui-dev/antd-layout": ["@adminui-dev/antd-layout@2.0.4", "", { "dependencies": { "@adminui-dev/layout": "1.4.3", "tslib": "^2.6.0" }, "peerDependencies": { "@ant-design/colors": ">=7.2.1", "antd": ">=6.1.1", "nprogress": ">=0.2.0", "react": ">=19.2.0", "react-dom": ">=19.2.0", "react-intl": ">=8.0.4", "react-router": ">=7.11.0" } }, "sha512-gNl85U+cON1kPY1cTwlsgfB3QHekIZguuGARgsj55BtkgC5sBH52hoM/ksd98Ms//5wHoKwY9k8f/G93cJ/+dg=="],
 
     "@adminui-dev/antd-router": ["@adminui-dev/antd-router@0.2.0", "", { "dependencies": { "@adminui-dev/layout": "1.4.3", "nprogress": "^0.2.0" }, "peerDependencies": { "react": ">=19.2.0", "react-router": ">=7.11.0" } }, "sha512-sWHab0ruoQSOh2ITRrgn4ITa2K2FIXbMuHGkx04SNE8jGR8QoQ4zi+LAg/5N/nMcoRtH0m2Uk+U+vb4faIaFEA=="],
 
